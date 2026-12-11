@@ -20,7 +20,7 @@ FACEBOOK = 'https://www.facebook.com/profile.php?id=61553856000844'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=37+T%C3%B4n+%C4%90%E1%BA%A3n%2C+L%E1%BB%99c+Th%E1%BB%8D%2C+Nha+Trang'
 MAP_EMBED = 'https://www.google.com/maps?q=37+T%C3%B4n+%C4%90%E1%BA%A3n,+L%E1%BB%99c+Th%E1%BB%8D,+Nha+Trang&z=16&output=embed'
 GEO = (12.237635, 109.196353)
-APP_URL = 'https://app.giatsayblue.com'
+APP_URL = 'https://laundrynhatrang.com/app/'
 
 # prices (VND) — change here, the whole site follows
 PRICE = {'under2': 50000, 'over2': 25000, 'bedding': 30000, 'iron': 15000, 'shoes': 70000, 'whites': 40000, 'delivery': 30000}

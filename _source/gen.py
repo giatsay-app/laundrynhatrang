@@ -580,7 +580,7 @@ def build_misc():
             xml.append(f'<url><loc>{abs_url(p, l)}</loc><lastmod>{TODAY}</lastmod><priority>{prio.get(p, "0.6")}</priority>{alts}</url>')
     xml.append('</urlset>')
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write('\n'.join(xml) + '\n')
-    open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /app/\n\nSitemap: {SITE}/sitemap.xml\n')
     open(os.path.join(OUT, 'CNAME'), 'w').write('laundrynhatrang.com\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     json.dump({'name': 'Blue Laundry Nha Trang', 'short_name': 'Blue Laundry', 'start_url': '/', 'display': 'standalone',
