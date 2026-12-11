@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặt dịch vụ giặt ủi — Blue Laundry Nha Trang</title>
+<style>
+  :root{
+    --navy: #0B3954;
+    --deep-blue: #0E7C9D;
+    --ocean: #0AA9C9;
+    --coral: #FF7A45;
+    --coral-deep: #E85D2A;
+    --sun: #FFC857;
+    --sand: #FFF8EC;
+    --sand-dim: #FBEFD8;
+    --white: #FFFFFF;
+    --line: rgba(11,57,84,0.12);
+    --shadow: 0 14px 32px rgba(11,57,84,0.12);
+    --shadow-pop: 0 10px 24px rgba(255,122,69,0.28);
+    --radius: 20px;
+    --tap-min: 46px;
+    --font-display: 'Fraunces', 'Georgia', serif;
+    --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+  }
+
+  
+
+  @font-face {
+    font-family: 'Fraunces';
+    src: local('Fraunces');
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--sand);
+    color: var(--navy);
+    font-family: var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position: sticky; top:0; z-index: 50;
+    background: var(--sand);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width: 1100px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 24px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--deep-blue);
+    letter-spacing: -0.01em;
+  }
+  .brand-mark{
+    width: 38px; height:38px;
+    object-fit: contain;
+    flex-shrink:0;
+  }
+  .topbar-tag{
+    font-size: 0.78rem;
+    color: var(--deep-blue);
+    opacity: 0.75;
+    display:none;
+  }
+  @media (min-width:640px){ .topbar-tag{ display:block; } }
+
+  .topbar-actions{
+    display:flex; align-items:center; gap:10px;
+  }
+  .lang-switch{
+    display:flex;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .lang-btn{
+    border:none;
+    background: var(--white);
+    color: rgba(11,57,84,0.55);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 9px 10px;
+    min-height: 38px;
+    cursor:pointer;
+    font-family: var(--font-body);
+    transition: all .15s ease;
+  }
+  .lang-btn.active{
+    background: var(--coral);
+    color: white;
+  }
+  @media (max-width: 380px){
+    .lang-btn{ padding: 6px 7px; font-size: 0.68rem; }
+  }
+
+  .bag-pill{
+    display:flex; align-items:center; gap:8px;
+    background: var(--navy);
+    color: var(--white);
+    padding: 10px 16px;
+    min-height: 40px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .bag-pill:hover{ background: var(--deep-blue); }
+  .bag-pill:active{ transform: scale(0.96); }
+  .bag-pill .count{
+    background: var(--coral);
+    color:white;
+    min-width: 22px; height:22px;
+    border-radius:50%;
+    font-size: 0.74rem;
+    font-weight: 800;
+    display:flex; align-items:center; justify-content:center;
+    padding: 0 4px;
+    transition: transform .2s ease;
+  }
+  .bag-pill .count.pulse{ animation: countPulse .4s ease; }
+  @keyframes countPulse{ 0%{ transform: scale(1); } 40%{ transform: scale(1.35); } 100%{ transform: scale(1); } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width: 1100px; margin: 0 auto;
+    padding: 56px 24px 28px;
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items:end;
+  }
+  @media (max-width: 760px){
+    .hero{ grid-template-columns: 1fr; padding-top:36px; }
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--coral-deep);
+    background: rgba(255,122,69,0.14);
+    padding: 7px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px; border-radius:50%;
+    background: var(--coral);
+  }
+  h1{
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    line-height: 1.05;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  h1 em{
+    font-style: italic;
+    color: var(--coral);
+  }
+  .hero-sub{
+    font-size: 1.06rem;
+    color: rgba(11,57,84,0.72);
+    max-width: 480px;
+    margin: 0;
+  }
+  .hero-side{
+    border-left: 2px dashed var(--line);
+    padding-left: 28px;
+  }
+  @media (max-width:760px){ .hero-side{ border-left:none; padding-left:0; border-top:2px dashed var(--line); padding-top:22px; } }
+  .hero-side-label{
+    font-size: 0.74rem; text-transform:uppercase; letter-spacing:0.08em;
+    color: rgba(11,57,84,0.55); font-weight:700; margin-bottom:14px;
+  }
+  .hero-steps{ display:flex; flex-direction:column; gap:14px; }
+  .hero-step{ display:flex; align-items:center; gap:12px; font-size:0.92rem; font-weight:600; color: var(--navy); }
+  .hero-step b{
+    font-family: var(--font-display); color:white; background: var(--coral);
+    font-size:0.95rem; min-width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .hero-step:nth-child(2) b{ background: var(--ocean); }
+  .hero-step:nth-child(3) b{ background: var(--sun); color: var(--navy); }
+
+  /* ---------- layout ---------- */
+  .layout{
+    max-width: 1100px; margin: 0 auto;
+    padding: 8px 24px 120px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items:start;
+  }
+  @media (max-width: 900px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+
+  .section-label{
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 36px 0 4px;
+    color: var(--navy);
+  }
+  .section-label:first-of-type{ margin-top: 8px; }
+  .section-hint{
+    font-size: 0.9rem;
+    color: rgba(11,57,84,0.6);
+    margin: 0 0 18px;
+  }
+
+  /* ---------- service cards ---------- */
+  .services{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width:560px){ .services{ grid-template-columns: 1fr; } }
+
+  .service-card{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    cursor:pointer;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    position:relative;
+    grid-column: span 1;
+  }
+  .service-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow); }
+  .service-card.active{
+    border-color: var(--ocean);
+    box-shadow: 0 0 0 3px rgba(10,169,201,0.16);
+    cursor:default;
+    grid-column: 1 / -1;
+  }
+  .service-card.active:hover{ transform:none; }
+  .service-card.done{
+    border-color: rgba(6,214,160,0.5);
+    background: rgba(6,214,160,0.05);
+  }
+  .service-card-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom: 10px;
+  }
+  .service-name{
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+  .service-unit{
+    font-size: 0.76rem;
+    color: rgba(11,57,84,0.5);
+    margin-top:2px;
+  }
+  .service-price{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--deep-blue);
+    white-space:nowrap;
+  }
+  .service-desc{
+    font-size: 0.82rem;
+    color: rgba(11,57,84,0.62);
+    margin: 0;
+  }
+  .service-check{
+    position:absolute; top:14px; right:14px;
+    width:24px; height:24px; border-radius:50%;
+    border: 2px solid rgba(11,57,84,0.25);
+    display:flex; align-items:center; justify-content:center;
+    transition: all .15s ease;
+  }
+  .service-card.active .service-check{
+    background: var(--coral); border-color: var(--coral);
+  }
+  .service-card.active .service-check::after{
+    content:"−"; color:white; font-size:0.9rem; font-weight:800;
+  }
+  .service-card.done .service-check{
+    background: #06D6A0; border-color: #06D6A0;
+  }
+  .service-card.done .service-check::after{
+    content:"✓"; color:white; font-size:0.72rem; font-weight:800;
+  }
+
+  .service-expand{
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 2px dashed var(--line);
+    cursor: default;
+    animation: expandIn .25s ease;
+  }
+  @keyframes expandIn{ from{ opacity:0; transform: translateY(-6px); } to{ opacity:1; transform:translateY(0); } }
+
+  .added-note{
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: #06D6A0;
+    font-weight: 700;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- config panel (appears when a service is chosen) ---------- */
+  .config-panel{
+    margin-top: 18px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    display:none;
+  }
+  .config-panel.visible{ display:block; }
+  .config-title{
+    font-weight:700; font-size:0.95rem; margin-bottom: 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .config-title .dot{ width:7px; height:7px; border-radius:50%; background:var(--ocean); }
+
+  .qty-row{ display:flex; align-items:center; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+  .qty-label{ font-size:0.85rem; font-weight:700; color: var(--navy); min-width:130px; }
+  .stepper{ display:flex; align-items:center; border:1.5px solid var(--line); border-radius:14px; overflow:hidden; }
+  .stepper button{
+    width: var(--tap-min); height: var(--tap-min); border:none; background:var(--sand-dim); cursor:pointer;
+    font-size:1.3rem; color:var(--coral-deep); font-weight:800;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .stepper button:hover{ background: rgba(255,122,69,0.16); }
+  .stepper button:active{ transform: scale(0.92); }
+  .stepper input{
+    width:60px; text-align:center; border:none; font-size:1.05rem; font-weight:800;
+    color: var(--navy); background:white; font-family: var(--font-body);
+    height: var(--tap-min);
+  }
+  .stepper input:focus{ outline:none; }
+  .unit-note{ font-size:0.78rem; color: rgba(11,57,84,0.5); }
+
+  .sort-row{ margin-bottom:18px; }
+  .sort-label{
+    font-size:0.85rem; font-weight:700; color: var(--navy); margin-bottom:10px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .sort-label .req{ color: white; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+    background: var(--coral); padding:3px 9px; border-radius:999px; }
+  .sort-options{ display:flex; gap:10px; flex-wrap:wrap; }
+  .sort-option{
+    flex:1; min-width:140px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    min-height: var(--tap-min);
+    cursor:pointer;
+    display:flex; align-items:center; gap:12px;
+    transition: all .15s ease;
+    background: var(--white);
+  }
+  .sort-option:hover{ border-color: rgba(255,122,69,0.5); }
+  .sort-option.selected{
+    border-color: var(--coral);
+    background: rgba(255,122,69,0.08);
+  }
+  .sort-swatch{ width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(11,57,84,0.2); flex-shrink:0; }
+  .sort-swatch.white{ background:#fff; }
+  .sort-swatch.color{ background: conic-gradient(from 0deg, #FF7A45, #0AA9C9, #FFC857, #06D6A0, #FF7A45); }
+  .sort-checkbox{
+    width:24px; height:24px; border-radius:7px;
+    border: 2px solid rgba(11,57,84,0.25);
+    background: white;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    transition: all .15s ease;
+  }
+  .sort-option.selected .sort-checkbox{
+    background: var(--coral);
+    border-color: var(--coral);
+  }
+  .sort-option.selected .sort-checkbox::after{
+    content:"✓";
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .sort-option-text{ font-size:0.88rem; font-weight:700; color: var(--navy); }
+  .sort-option-sub{ font-size:0.74rem; color: rgba(11,57,84,0.55); margin-top:2px; }
+
+  .add-btn{
+    width:100%;
+    background: var(--coral);
+    color: white;
+    border:none;
+    min-height: var(--tap-min);
+    padding: 13px 18px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor:pointer;
+    box-shadow: var(--shadow-pop);
+    transition: background .2s ease, opacity .2s ease, transform .1s ease;
+    font-family: var(--font-body);
+  }
+  .add-btn:hover{ background: var(--coral-deep); }
+  .add-btn:active{ transform: scale(0.98); }
+  .add-btn:disabled{ opacity:0.4; cursor:not-allowed; box-shadow:none; }
+  .add-btn-hint{
+    font-size: 0.76rem; color: var(--coral); margin-top:8px; text-align:center;
+    display:none;
+  }
+  .add-btn-hint.visible{ display:block; }
+
+  /* ---------- bag / sidebar ---------- */
+  .bag{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    position: sticky;
+    top: 92px;
+  }
+  .bag-title{
+    font-family: var(--font-body);
+    font-weight:800; font-size: 1.1rem;
+    margin: 0 0 4px;
+    display:flex; align-items:center; gap:8px;
+    color: var(--navy);
+  }
+  .bag-sub{ font-size:0.8rem; color: rgba(11,57,84,0.55); margin:0 0 16px; }
+  .bag-empty{
+    text-align:center; padding: 30px 10px;
+    color: rgba(11,57,84,0.45);
+    font-size: 0.88rem;
+  }
+  .bag-empty-icon{ font-size:1.8rem; margin-bottom:8px; }
+
+  .bag-items{ display:flex; flex-direction:column; gap:12px; margin-bottom: 16px; }
+  .bag-item{
+    display:flex; justify-content:space-between; gap:10px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .bag-item:last-child{ border-bottom:none; padding-bottom:0; }
+  .bag-item-name{ font-weight:700; font-size:0.9rem; color:var(--navy); }
+  .bag-item-meta{ font-size:0.76rem; color: rgba(11,57,84,0.55); margin-top:2px; }
+  .bag-item-price{ font-weight:700; font-size:0.88rem; color: var(--deep-blue); white-space:nowrap; }
+  .bag-item-remove{
+    border:none; background:none; cursor:pointer;
+    color: var(--coral); font-size:0.74rem; font-weight:700;
+    padding:0; margin-top:4px;
+  }
+
+  .bag-total-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding-top: 14px; border-top: 1.5px solid var(--navy);
+    margin-bottom: 18px;
+  }
+  .bag-delivery-row{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--deep-blue);
+  }
+  .bag-delivery-label{ color: var(--navy); }
+  .bag-delivery-note{
+    font-size: 0.72rem; font-weight: 400;
+    color: rgba(11,57,84,0.5);
+    margin-top: 2px;
+    max-width: 190px;
+  }
+  .bag-total-label{ font-size:0.85rem; font-weight:700; color: var(--navy); }
+  .bag-total-amount{ font-family: var(--font-display); font-size: 1.4rem; font-weight:600; color: var(--navy); }
+
+  .checkout-btn{
+    width:100%;
+    background: var(--coral);
+    color: white;
+    border:none;
+    min-height: var(--tap-min);
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor:pointer;
+    box-shadow: var(--shadow-pop);
+    transition: background .2s ease, transform .15s ease;
+    font-family: var(--font-body);
+  }
+  .checkout-btn:hover{ background: var(--coral-deep); transform: translateY(-1px); }
+  .checkout-btn:disabled{ background: var(--sand-dim); color: rgba(11,57,84,0.4); cursor:not-allowed; transform:none; box-shadow:none; }
+
+  /* ---------- modal (checkout form) ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background: rgba(11,57,84,0.45);
+    display:none; align-items:flex-end; justify-content:center;
+    z-index: 100; padding:0;
+    backdrop-filter: blur(2px);
+  }
+  .modal-overlay.visible{ display:flex; }
+  @media (min-width:640px){ .modal-overlay{ align-items:center; padding:24px; } }
+
+  .modal{
+    background: var(--sand);
+    width:100%; max-width: 480px;
+    border-radius: 22px 22px 0 0;
+    padding: 28px 26px 26px;
+    max-height: 88vh;
+    overflow-y:auto;
+    animation: slideUp .25s ease;
+  }
+  @media (min-width:640px){ .modal{ border-radius: 22px; } }
+  @keyframes slideUp{ from{ transform: translateY(24px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+
+  .modal-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 6px; }
+  .modal-title{ font-family: var(--font-display); font-size:1.3rem; font-weight:600; margin:0; color:var(--navy); }
+  .modal-close{
+    border:none; background: var(--sand-dim); width:32px; height:32px; border-radius:50%;
+    font-size: 1rem; color: var(--navy); cursor:pointer; flex-shrink:0;
+  }
+  .modal-sub{ font-size:0.85rem; color: rgba(11,57,84,0.6); margin:0 0 22px; }
+
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:7px;
+  }
+  .field label .req{ color: var(--coral); }
+  .field input, .field select, .field textarea{
+    width:100%;
+    border: 1.5px solid var(--line);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.92rem;
+    font-family: var(--font-body);
+    color: var(--navy);
+    transition: border-color .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color: var(--ocean);
+  }
+  .field textarea{ resize:vertical; min-height: 64px; }
+
+  .contact-method{ display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .contact-method button{
+    flex:1; min-width:90px;
+    min-height: var(--tap-min);
+    border:2px solid var(--line);
+    background: var(--white);
+    padding: 9px 8px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight:700;
+    color: rgba(11,57,84,0.6);
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .contact-method button.selected{
+    border-color: var(--coral);
+    background: rgba(255,122,69,0.1);
+    color: var(--coral-deep);
+  }
+
+  .modal-order-summary{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+  }
+  .modal-order-summary .row{ display:flex; justify-content:space-between; padding:4px 0; color: rgba(11,57,84,0.7); }
+  .modal-order-summary .row.total{ font-weight:800; color:var(--navy); border-top:1px dashed var(--line); margin-top:6px; padding-top:8px; }
+
+  .submit-btn{
+    width:100%;
+    background: var(--navy);
+    color:white;
+    border:none;
+    min-height: var(--tap-min);
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor:pointer;
+    margin-top: 6px;
+    font-family: var(--font-body);
+    transition: background .2s ease, transform .1s ease;
+  }
+  .submit-btn:hover{ background: var(--deep-blue); }
+  .submit-btn:active{ transform: scale(0.98); }
+  .form-error{
+    font-size: 0.78rem; color: var(--coral-deep); margin-top: -8px; margin-bottom:14px; display:none;
+  }
+  .form-error.visible{ display:block; }
+
+  /* ---------- success state ---------- */
+  .success-view{ display:none; text-align:center; padding: 20px 6px; }
+  .success-view.visible{ display:block; }
+  .success-icon{
+    width:68px; height:68px; border-radius:50%;
+    background: rgba(255,122,69,0.16);
+    color: var(--coral);
+    font-size: 1.9rem;
+    display:flex; align-items:center; justify-content:center;
+    margin: 0 auto 18px;
+    animation: popIn .4s ease;
+  }
+  @keyframes popIn{ 0%{ transform: scale(0.5); opacity:0; } 60%{ transform: scale(1.08); } 100%{ transform: scale(1); opacity:1; } }
+  .success-view h3{ font-family: var(--font-display); font-size:1.4rem; margin: 0 0 8px; color:var(--navy); }
+  .success-view p{ font-size:0.9rem; color: rgba(11,57,84,0.6); margin:0 0 22px; }
+  .success-close{
+    background: var(--coral); color:white; border:none; padding:13px 28px;
+    min-height: var(--tap-min);
+    border-radius:14px; font-weight:800; cursor:pointer; font-size:0.92rem; font-family: var(--font-body);
+    box-shadow: var(--shadow-pop);
+    transition: background .2s ease, transform .1s ease;
+  }
+  .success-close:hover{ background: var(--coral-deep); }
+  .success-close:active{ transform: scale(0.97); }
+
+  /* ---------- floating mobile checkout bar ---------- */
+  .mobile-bar{
+    display:none;
+    position: fixed; bottom:0; left:0; right:0;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    padding: 12px 18px;
+    box-shadow: 0 -8px 24px rgba(11,57,84,0.1);
+    z-index: 40;
+    align-items:center; justify-content:space-between; gap:14px;
+  }
+  .mobile-bar.visible{ display:flex; }
+  .mobile-bar-info{ font-size:0.78rem; color: rgba(11,57,84,0.6); }
+  .mobile-bar-amount{ font-family: var(--font-display); font-weight:700; font-size:1.15rem; color: var(--navy); }
+  .mobile-bar button{
+    background: var(--coral); color:white; border:none; padding:13px 22px;
+    min-height: var(--tap-min);
+    border-radius: 12px; font-weight:800; font-size:0.9rem; cursor:pointer; font-family: var(--font-body);
+    flex-shrink:0;
+    box-shadow: var(--shadow-pop);
+  }
+  @media (max-width:900px){ .layout{ padding-bottom: 100px; } }
+
+  .footer-note{
+    max-width:1100px; margin: 0 auto; padding: 0 24px 60px;
+    font-size: 0.78rem; color: rgba(11,57,84,0.4); text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow" data-i18n="eyebrow">Đặt dịch vụ trực tuyến</div>
+    <h1 data-i18n="heroTitle">Để vali nhẹ hơn,<br><em>kỳ nghỉ thoải mái hơn.</em></h1>
+    <p class="hero-sub" data-i18n="heroSub">Chọn dịch vụ, để lại địa chỉ khách sạn — chúng tôi đến lấy đồ, giặt sạch và mang trả lại tận nơi.</p>
+  </div>
+  <div class="hero-side">
+    <div class="hero-side-label" data-i18n="heroStepsTitle">Quy trình 3 bước</div>
+    <div class="hero-steps">
+      <div class="hero-step"><b>1</b> <span data-i18n="heroStep1">Chọn dịch vụ và khối lượng đồ</span></div>
+      <div class="hero-step"><b>2</b> <span data-i18n="heroStep2">Thêm vào túi đồ của bạn</span></div>
+      <div class="hero-step"><b>3</b> <span data-i18n="heroStep3">Để lại thông tin nhận đồ</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="section-label" data-i18n="sectionLabel">Chọn dịch vụ</div>
+    <p class="section-hint" data-i18n="sectionHint">Giá tính theo bảng giá Blue Laundry hiện hành. Bạn có thể đặt nhiều dịch vụ trong một lần.</p>
+
+    <div class="services" id="serviceList"></div>
+  </div>
+
+  <div class="bag" id="bagPanel">
+    <div class="bag-title">🧺 <span data-i18n="bagTitle">Túi đồ của bạn</span></div>
+    <p class="bag-sub" data-i18n="bagSub">Các dịch vụ bạn đã chọn</p>
+
+    <div class="bag-empty" id="bagEmpty">
+      <div class="bag-empty-icon">🏖️</div>
+      <span data-i18n="bagEmptyText">Túi đồ đang trống.<br>Chọn một dịch vụ để bắt đầu.</span>
+    </div>
+
+    <div class="bag-items" id="bagItems"></div>
+
+    <div class="bag-delivery-row" id="bagDeliveryRow" style="display:none;">
+      <div>
+        <div class="bag-delivery-label" data-i18n="deliveryFeeLabel">Phí giao nhận</div>
+        <div class="bag-delivery-note" data-i18n="deliveryFeeNote">Phí giao hàng có thể thay đổi theo khoảng cách</div>
+      </div>
+      <span id="bagDeliveryFee">30.000₫</span>
+    </div>
+
+    <div class="bag-total-row" id="bagTotalRow" style="display:none;">
+      <span class="bag-total-label" data-i18n="totalLabel">Tổng cộng</span>
+      <span class="bag-total-amount" id="bagTotal">0₫</span>
+    </div>
+
+    <button class="checkout-btn" id="checkoutBtn" disabled onclick="openCheckout()" data-i18n="checkoutBtn">Tiến hành đặt hàng</button>
+  </div>
+</div>
+
+<div class="mobile-bar" id="mobileBar">
+  <div>
+    <div class="mobile-bar-info" id="mobileBarInfo">0 dịch vụ</div>
+    <div class="mobile-bar-amount" id="mobileBarAmount">0₫</div>
+  </div>
+  <button onclick="openCheckout()" data-i18n="orderBtn">Đặt hàng</button>
+</div>
+
+<div class="footer-note" data-i18n="footerNote">Blue Laundry · 37 Tôn Đản, Phường Lộc Thọ, TP Nha Trang · Hotline 033.718.2881</div>
+
+<!-- ===== Modal: checkout form ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+
+    <div id="formView">
+      <div class="modal-head">
+        <h3 class="modal-title" data-i18n="modalTitle">Thông tin nhận đồ</h3>
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="modalSub">Chúng tôi sẽ liên hệ để xác nhận giờ lấy đồ.</p>
+
+      <div class="modal-order-summary" id="orderSummary"></div>
+
+      <div class="field">
+        <label><span data-i18n="labelName">Họ và tên</span> <span class="req">*</span></label>
+        <input type="text" id="custName" data-i18n-placeholder="placeholderName" placeholder="Nguyễn Văn A">
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="labelContactVia">Liên hệ qua</span> <span class="req">*</span></label>
+        <div class="contact-method" id="contactMethod">
+          <button type="button" data-method="Điện thoại" onclick="selectContactMethod(this)" data-i18n="methodPhone">Điện thoại</button>
+          <button type="button" data-method="WhatsApp" onclick="selectContactMethod(this)">WhatsApp</button>
+          <button type="button" data-method="KakaoTalk" onclick="selectContactMethod(this)">KakaoTalk</button>
+        </div>
+        <input type="text" id="custContact" data-i18n-placeholder="placeholderContact" placeholder="Số điện thoại / ID liên hệ">
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="labelAddress">Địa chỉ hoặc khách sạn</span> <span class="req">*</span></label>
+        <textarea id="custAddress" data-i18n-placeholder="placeholderAddress" placeholder="Tên khách sạn, số phòng, hoặc địa chỉ cụ thể"></textarea>
+      </div>
+
+      <div class="field">
+        <label><span data-i18n="labelNote">Ghi chú</span> <span style="color: rgba(11,57,84,0.4); font-weight:400;" data-i18n="optionalTag">(không bắt buộc)</span></label>
+        <textarea id="custNote" data-i18n-placeholder="placeholderNote" placeholder="Ví dụ: lấy đồ sau 14h, có vết bẩn cần lưu ý..."></textarea>
+      </div>
+
+      <div class="form-error" id="formError" data-i18n="formErrorRequired">Vui lòng điền đầy đủ thông tin bắt buộc.</div>
+
+      <button class="submit-btn" onclick="submitOrder()" data-i18n="submitBtn">Gửi đơn đặt hàng</button>
+    </div>
+
+    <div class="success-view" id="successView">
+      <div class="success-icon">✓</div>
+      <h3 data-i18n="successTitle">Đã gửi đơn đặt hàng!</h3>
+      <p data-i18n="successSub">Blue Laundry đã nhận thông tin của bạn và sẽ liên hệ sớm để xác nhận giờ lấy đồ.</p>
+      <button class="success-close" onclick="resetAll()" data-i18n="successClose">Hoàn tất</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ---------- data ----------
+  const SERVICES = [
+    { id:'wash-under2',
+      name:'Giặt, sấy dưới 2kg', nameEn:'Wash & dry under 2kg', nameKo:'2kg 미만 세탁 및 건조', nameRu:'Стирка и сушка до 2кг',
+      unit:'lần', unitEn:'order', unitKo:'건', unitRu:'заказ',
+      price:50000, mode:'fixed', minQty:1,
+      desc:'Phù hợp cho đồ lặt vặt, ít đồ.', descEn:'Good for small loads, few items.',
+      descKo:'소량의 빨래에 적합합니다.', descRu:'Подходит для небольшого количества вещей.',
+      needsSort:true },
+    { id:'wash-over2',
+      name:'Giặt, sấy trên 2kg', nameEn:'Wash & dry over 2kg', nameKo:'2kg 초과 세탁 및 건조', nameRu:'Стирка и сушка от 2кг',
+      unit:'kg', unitEn:'kg', unitKo:'kg', unitRu:'кг',
+      price:25000, mode:'kg', minQty:2,
+      desc:'Tính theo từng kg, không giới hạn.', descEn:'Priced per kg, no limit.',
+      descKo:'kg당 가격이며 제한이 없습니다.', descRu:'Цена за кг, без ограничений.',
+      needsSort:true },
+    { id:'wash-bedding',
+      name:'Giặt chăn, ga trải giường', nameEn:'Bedding & linens wash', nameKo:'이불 및 침구 세탁', nameRu:'Стирка постельного белья',
+      unit:'kg', unitEn:'kg', unitKo:'kg', unitRu:'кг',
+      price:30000, mode:'kg', minQty:1,
+      desc:'Chăn, ga, gối — giặt riêng theo kg.', descEn:'Blankets, sheets, pillows — washed separately, priced per kg.',
+      descKo:'이불, 시트, 베개 — 별도 세탁, kg당 가격.', descRu:'Одеяла, простыни, подушки — стирка отдельно, цена за кг.',
+      needsSort:true },
+    { id:'iron',
+      name:'Ủi đồ', nameEn:'Ironing', nameKo:'다림질', nameRu:'Утюжка',
+      unit:'cái', unitEn:'item', unitKo:'개', unitRu:'шт.',
+      price:15000, mode:'piece', minQty:1,
+      desc:'Ủi phẳng từng món quần áo.', descEn:'Each garment ironed flat.',
+      descKo:'옷마다 깔끔하게 다림질합니다.', descRu:'Каждая вещь аккуратно отглаживается.',
+      needsSort:false },
+    { id:'shoes',
+      name:'Vệ sinh giày', nameEn:'Shoe cleaning', nameKo:'신발 세탁', nameRu:'Чистка обуви',
+      unit:'đôi', unitEn:'pair', unitKo:'쌍', unitRu:'пара',
+      price:70000, mode:'piece', minQty:1,
+      desc:'Làm sạch và khử mùi giày.', descEn:'Cleaning and odor removal for shoes.',
+      descKo:'신발 세척 및 냄새 제거.', descRu:'Чистка и устранение запаха обуви.',
+      needsSort:false },
+  ];
+
+  const DELIVERY_FEE = 30000;
+
+  // Tra cứu trường đa ngôn ngữ của 1 dịch vụ, ví dụ: svcField(s, 'name') -> s.name | s.nameEn | s.nameKo | s.nameRu
+  function svcField(s, field){
+    if (currentLang === 'vi') return s[field];
+    const key = field + currentLang.charAt(0).toUpperCase() + currentLang.slice(1);
+    return s[key] ?? s[field + 'En'];
+  }
+
+  // ---- Tự nhận ngôn ngữ từ URL khi nhúng iframe trong WordPress ----
+  // Ví dụ: dat-dich-vu.html?lang=en  (hỗ trợ: vi, en, ko, ru)
+  function detectLangFromUrl(){
+    const params = new URLSearchParams(window.location.search);
+    let lang = (params.get('lang') || '').toLowerCase();
+    if (['vi', 'en', 'ko', 'ru', 'zh', 'ja'].includes(lang)) return lang;
+    return 'vi'; // mặc định
+  }
+  let currentLang = (window.__blLang && ['vi', 'en', 'ko', 'ru', 'zh', 'ja'].includes(window.__blLang)) ? window.__blLang : detectLangFromUrl(); // 'vi' | 'en' | 'ko' | 'ru'
+
+  const UI_TEXT = {
+    topbarTag: {
+      vi: '37 Tôn Đản, Nha Trang · giặt sấy cho khách du lịch',
+      en: '37 Ton Dan St, Nha Trang · laundry for travelers',
+      ko: '나트랑 똔단거리 37번지 · 여행자를 위한 세탁 서비스',
+      ru: 'Тон Дан, 37, Нячанг · прачечная для туристов'
+    },
+    bagPillLabel: { vi: 'Túi đồ', en: 'Bag', ko: '장바구니', ru: 'Корзина' },
+    eyebrow: {
+      vi: 'Đặt dịch vụ trực tuyến', en: 'Book a service online',
+      ko: '온라인 서비스 예약', ru: 'Заказать услугу онлайн'
+    },
+    heroTitle: {
+      vi: 'Để vali nhẹ hơn,<br><em>kỳ nghỉ thoải mái hơn.</em>',
+      en: 'Lighten your suitcase,<br><em>enjoy your trip more.</em>',
+      ko: '캐리어는 가볍게,<br><em>여행은 더 즐겁게.</em>',
+      ru: 'Чемодан легче,<br><em>отдых приятнее.</em>'
+    },
+    heroSub: {
+      vi: 'Chọn dịch vụ, để lại địa chỉ khách sạn — chúng tôi đến lấy đồ, giặt sạch và mang trả lại tận nơi.',
+      en: 'Choose a service and leave your hotel address — we will pick up, wash, and deliver it back to you.',
+      ko: '서비스를 선택하고 호텔 주소를 남겨주세요 — 직접 방문해 수거, 세탁 후 다시 배달해 드립니다.',
+      ru: 'Выберите услугу и оставьте адрес отеля — мы заберём вещи, постираем и доставим обратно.'
+    },
+    heroStepsTitle: { vi: 'Quy trình 3 bước', en: '3 easy steps', ko: '3단계 절차', ru: '3 простых шага' },
+    heroStep1: {
+      vi: 'Chọn dịch vụ và khối lượng đồ', en: 'Pick a service and quantity',
+      ko: '서비스와 수량 선택', ru: 'Выберите услугу и количество'
+    },
+    heroStep2: {
+      vi: 'Thêm vào túi đồ của bạn', en: 'Add it to your bag',
+      ko: '장바구니에 추가', ru: 'Добавьте в корзину'
+    },
+    heroStep3: {
+      vi: 'Để lại thông tin nhận đồ', en: 'Leave your pickup details',
+      ko: '수거 정보 입력', ru: 'Оставьте данные для получения'
+    },
+    sectionLabel: { vi: 'Chọn dịch vụ', en: 'Choose a service', ko: '서비스 선택', ru: 'Выбор услуги' },
+    sectionHint: {
+      vi: 'Giá tính theo bảng giá Blue Laundry hiện hành. Bạn có thể đặt nhiều dịch vụ trong một lần.',
+      en: 'Prices follow Blue Laundry\'s current price list. You can order multiple services at once.',
+      ko: '가격은 Blue Laundry의 현재 요금표를 기준으로 합니다. 한 번에 여러 서비스를 주문할 수 있습니다.',
+      ru: 'Цены указаны по текущему прайс-листу Blue Laundry. Можно заказать несколько услуг сразу.'
+    },
+    cachGiat: { vi: 'Cách giặt', en: 'Wash type', ko: '세탁 방식', ru: 'Тип стирки' },
+    batBuocChon: { vi: 'Bắt buộc chọn', en: 'Required', ko: '필수 선택', ru: 'Обязательно' },
+    sortRiengName: {
+      vi: 'Giặt riêng quần áo trắng', en: 'Wash whites separately',
+      ko: '흰옷 별도 세탁', ru: 'Белое стирать отдельно'
+    },
+    sortRiengSub: {
+      vi: 'Tách riêng, không lem màu · +40.000đ/lần', en: 'Separated, no color bleed · +40,000đ/order',
+      ko: '분리 세탁, 색 번짐 없음 · 1회당 +40,000동', ru: 'Отдельно, без окрашивания · +40 000 донг/заказ'
+    },
+    sortChungName: {
+      vi: 'Giặt chung tất cả', en: 'Wash everything together',
+      ko: '전체 함께 세탁', ru: 'Стирать всё вместе'
+    },
+    sortChungSub: {
+      vi: 'Không tách riêng · 0đ', en: 'Not separated · 0đ',
+      ko: '분리하지 않음 · 0동', ru: 'Без разделения · 0 донг'
+    },
+    addToBagBtn: { vi: 'Thêm vào túi đồ', en: 'Add to bag', ko: '장바구니에 추가', ru: 'Добавить в корзину' },
+    addHintText: {
+      vi: 'Vui lòng chọn cách giặt trước khi thêm.', en: 'Please choose a wash type before adding.',
+      ko: '추가하기 전에 세탁 방식을 선택해 주세요.', ru: 'Пожалуйста, выберите тип стирки перед добавлением.'
+    },
+    addedNote: {
+      vi: 'Đã thêm {n} lần vào túi đồ — bấm để thêm tiếp', en: 'Added {n} time(s) to bag — tap to add more',
+      ko: '장바구니에 {n}회 추가됨 — 더 추가하려면 탭하세요', ru: 'Добавлено {n} раз в корзину — нажмите, чтобы добавить ещё'
+    },
+    bagTitle: { vi: 'Túi đồ của bạn', en: 'Your bag', ko: '나의 장바구니', ru: 'Ваша корзина' },
+    bagSub: {
+      vi: 'Các dịch vụ bạn đã chọn', en: 'Services you\'ve selected',
+      ko: '선택한 서비스', ru: 'Выбранные вами услуги'
+    },
+    bagEmptyText: {
+      vi: 'Túi đồ đang trống.<br>Chọn một dịch vụ để bắt đầu.',
+      en: 'Your bag is empty.<br>Choose a service to get started.',
+      ko: '장바구니가 비어 있습니다.<br>서비스를 선택해 시작하세요.',
+      ru: 'Ваша корзина пуста.<br>Выберите услугу, чтобы начать.'
+    },
+    deliveryFeeLabel: { vi: 'Phí giao nhận', en: 'Pickup & delivery fee', ko: '수거 및 배달비', ru: 'Плата за доставку' },
+    deliveryFeeNote: {
+      vi: 'Phí giao hàng có thể thay đổi theo khoảng cách', en: 'Delivery fee may vary by distance',
+      ko: '배달비는 거리에 따라 달라질 수 있습니다', ru: 'Стоимость доставки может меняться в зависимости от расстояния'
+    },
+    totalLabel: { vi: 'Tổng cộng', en: 'Total', ko: '총액', ru: 'Итого' },
+    checkoutBtn: { vi: 'Tiến hành đặt hàng', en: 'Proceed to order', ko: '주문 진행', ru: 'Перейти к заказу' },
+    mobileBarUnit: { vi: 'dịch vụ', en: 'service(s)', ko: '개 서비스', ru: 'услуг(а)' },
+    orderBtn: { vi: 'Đặt hàng', en: 'Order', ko: '주문하기', ru: 'Заказать' },
+    footerNote: {
+      vi: 'Blue Laundry · 37 Tôn Đản, Phường Lộc Thọ, TP Nha Trang · Hotline 033.718.2881',
+      en: 'Blue Laundry · 37 Ton Dan St, Loc Tho Ward, Nha Trang City · Hotline +84 33 718 2881',
+      ko: 'Blue Laundry · 나트랑시 록토동 똔단거리 37번지 · 전화 +84 33 718 2881',
+      ru: 'Blue Laundry · ул. Тон Дан, 37, р-н Лок Тхо, Нячанг · Тел. +84 33 718 2881'
+    },
+    modalTitle: { vi: 'Thông tin nhận đồ', en: 'Pickup details', ko: '수거 정보', ru: 'Данные для получения' },
+    modalSub: {
+      vi: 'Chúng tôi sẽ liên hệ để xác nhận giờ lấy đồ.', en: 'We will contact you to confirm pickup time.',
+      ko: '수거 시간을 확인하기 위해 연락드리겠습니다.', ru: 'Мы свяжемся с вами для подтверждения времени.'
+    },
+    labelName: { vi: 'Họ và tên', en: 'Full name', ko: '성명', ru: 'Полное имя' },
+    placeholderName: { vi: 'Nguyễn Văn A', en: 'Your full name', ko: '성명을 입력하세요', ru: 'Ваше полное имя' },
+    labelContactVia: { vi: 'Liên hệ qua', en: 'Contact via', ko: '연락 방법', ru: 'Связаться через' },
+    methodPhone: { vi: 'Điện thoại', en: 'Phone', ko: '전화', ru: 'Телефон' },
+    placeholderContact: {
+      vi: 'Số điện thoại / ID liên hệ', en: 'Phone number / contact ID',
+      ko: '전화번호 / 연락 ID', ru: 'Номер телефона / ID для связи'
+    },
+    placeholderContactPhone: { vi: 'Số điện thoại', en: 'Phone number', ko: '전화번호', ru: 'Номер телефона' },
+    placeholderContactWhatsapp: { vi: 'Số WhatsApp', en: 'WhatsApp number', ko: 'WhatsApp 번호', ru: 'Номер WhatsApp' },
+    placeholderContactKakao: { vi: 'KakaoTalk ID', en: 'KakaoTalk ID', ko: '카카오톡 ID', ru: 'ID KakaoTalk' },
+    labelAddress: {
+      vi: 'Địa chỉ hoặc khách sạn', en: 'Address or hotel',
+      ko: '주소 또는 호텔', ru: 'Адрес или отель'
+    },
+    placeholderAddress: {
+      vi: 'Tên khách sạn, số phòng, hoặc địa chỉ cụ thể',
+      en: 'Hotel name, room number, or specific address',
+      ko: '호텔명, 객실 번호 또는 정확한 주소',
+      ru: 'Название отеля, номер комнаты или точный адрес'
+    },
+    labelNote: { vi: 'Ghi chú', en: 'Note', ko: '메모', ru: 'Примечание' },
+    optionalTag: { vi: '(không bắt buộc)', en: '(optional)', ko: '(선택 사항)', ru: '(необязательно)' },
+    placeholderNote: {
+      vi: 'Ví dụ: lấy đồ sau 14h, có vết bẩn cần lưu ý...',
+      en: 'E.g. pickup after 2pm, stains to note...',
+      ko: '예: 오후 2시 이후 수거, 주의할 얼룩 등...',
+      ru: 'Например: забрать после 14:00, есть пятна...'
+    },
+    submitBtn: { vi: 'Gửi đơn đặt hàng', en: 'Submit order', ko: '주문 보내기', ru: 'Отправить заказ' },
+    submitting: { vi: 'Đang gửi...', en: 'Sending...', ko: '전송 중...', ru: 'Отправка...' },
+    formErrorRequired: {
+      vi: 'Vui lòng điền đầy đủ thông tin bắt buộc.', en: 'Please fill in all required fields.',
+      ko: '필수 항목을 모두 입력해 주세요.', ru: 'Пожалуйста, заполните все обязательные поля.'
+    },
+    formErrorNetwork: {
+      vi: 'Không gửi được đơn hàng. Vui lòng kiểm tra kết nối mạng và thử lại.',
+      en: 'Could not send your order. Please check your connection and try again.',
+      ko: '주문을 전송할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+      ru: 'Не удалось отправить заказ. Проверьте соединение и попробуйте снова.'
+    },
+    successTitle: { vi: 'Đã gửi đơn đặt hàng!', en: 'Order submitted!', ko: '주문이 전송되었습니다!', ru: 'Заказ отправлен!' },
+    successSub: {
+      vi: 'Blue Laundry đã nhận thông tin của bạn và sẽ liên hệ sớm để xác nhận giờ lấy đồ.',
+      en: 'Blue Laundry has received your info and will contact you soon to confirm pickup time.',
+      ko: 'Blue Laundry가 정보를 받았으며 곧 연락하여 수거 시간을 확인하겠습니다.',
+      ru: 'Blue Laundry получил вашу информацию и скоро свяжется для подтверждения времени.'
+    },
+    successClose: { vi: 'Hoàn tất', en: 'Done', ko: '완료', ru: 'Готово' },
+    sortRiengTag: {
+      vi: 'Giặt riêng quần áo trắng (+40.000đ)', en: 'Wash whites separately (+40,000đ)',
+      ko: '흰옷 별도 세탁 (+40,000동)', ru: 'Белое стирать отдельно (+40 000 донг)'
+    },
+    sortChungTag: { vi: 'Giặt chung tất cả', en: 'Wash together', ko: '함께 세탁', ru: 'Стирать вместе' },
+    summarySortRieng: { vi: ', giặt riêng trắng', en: ', whites separated', ko: ', 흰옷 분리', ru: ', белое отдельно' },
+    summarySortChung: { vi: ', giặt chung', en: ', washed together', ko: ', 함께 세탁', ru: ', вместе' },
+    summaryDeliveryNote: {
+      vi: '(có thể thay đổi theo khoảng cách)', en: '(may vary by distance)',
+      ko: '(거리에 따라 달라질 수 있음)', ru: '(может изменяться в зависимости от расстояния)'
+    },
+    unitLabelKg: { vi: 'Khối lượng (kg)', en: 'Weight (kg)', ko: '무게 (kg)', ru: 'Вес (кг)' },
+    unitNoteKg: { vi: 'tối thiểu 1 kg', en: 'minimum 1 kg', ko: '최소 1kg', ru: 'минимум 1 кг' },
+    unitLabelQtyPrefix: { vi: 'Số lượng (', en: 'Quantity (', ko: '수량 (', ru: 'Количество (' },
+    unitNoteMinPrefix: { vi: 'tối thiểu ', en: 'minimum ', ko: '최소 ', ru: 'минимум ' },
+    unitLabelOrders: { vi: 'Số lần', en: 'Number of orders', ko: '주문 횟수', ru: 'Количество заказов' },
+    unitNoteUnder2kg: { vi: 'mỗi lần dưới 2kg', en: 'each order under 2kg', ko: '1회당 2kg 미만', ru: 'каждый заказ до 2кг' },
+    perLabel: { vi: 'theo ', en: 'per ', ko: '/ ', ru: 'за ' },
+    removeLabel: { vi: 'Xoá', en: 'Remove', ko: '삭제', ru: 'Удалить' },
+  };
+
+  (function(){var X={"topbarTag": {"zh": "芽庄 Ton Dan 街 37 号 · 游客洗衣服务", "ja": "ニャチャン トンダン通り37番地 · 旅行者向けランドリー"}, "bagPillLabel": {"zh": "洗衣袋", "ja": "ランドリーバッグ"}, "eyebrow": {"zh": "在线预约服务", "ja": "オンライン予約"}, "heroTitle": {"zh": "行李更轻松，<br><em>假期更惬意。</em>", "ja": "スーツケースは軽く、<br><em>旅はもっと快適に。</em>"}, "heroSub": {"zh": "选择服务并留下酒店地址——我们上门取衣、洗净后送回给您。", "ja": "サービスを選んでホテルの住所を入力するだけ。集荷・洗濯・お届けまでおまかせください。"}, "heroStepsTitle": {"zh": "简单三步", "ja": "かんたん3ステップ"}, "heroStep1": {"zh": "选择服务和数量", "ja": "サービスと量を選ぶ"}, "heroStep2": {"zh": "加入洗衣袋", "ja": "バッグに追加"}, "heroStep3": {"zh": "留下取衣信息", "ja": "集荷情報を入力"}, "sectionLabel": {"zh": "选择服务", "ja": "サービスを選ぶ"}, "sectionHint": {"zh": "价格按 Blue Laundry 现行价目表计算。一次可预约多项服务。", "ja": "料金は Blue Laundry の最新料金表に基づきます。複数のサービスを一度に注文できます。"}, "cachGiat": {"zh": "洗涤方式", "ja": "洗い方"}, "batBuocChon": {"zh": "必选", "ja": "必須"}, "sortRiengName": {"zh": "白色衣物单独洗", "ja": "白い衣類を分けて洗う"}, "sortRiengSub": {"zh": "分开洗，不串色 · 每次 +40,000 越南盾", "ja": "色移りを防ぐ分け洗い · 1回 +40,000ドン"}, "sortChungName": {"zh": "全部一起洗", "ja": "すべて一緒に洗う"}, "sortChungSub": {"zh": "不分开 · 0 越南盾", "ja": "分けない · 0ドン"}, "addToBagBtn": {"zh": "加入洗衣袋", "ja": "バッグに追加"}, "addHintText": {"zh": "添加前请先选择洗涤方式。", "ja": "追加する前に洗い方を選んでください。"}, "addedNote": {"zh": "已加入洗衣袋 {n} 次——点击可继续添加", "ja": "バッグに{n}回追加済み — タップで追加"}, "bagTitle": {"zh": "您的洗衣袋", "ja": "あなたのランドリーバッグ"}, "bagSub": {"zh": "您已选择的服务", "ja": "選択したサービス"}, "bagEmptyText": {"zh": "洗衣袋是空的。<br>请选择一项服务开始。", "ja": "バッグは空です。<br>サービスを選んで始めましょう。"}, "deliveryFeeLabel": {"zh": "上门取送费", "ja": "集荷・配達料"}, "deliveryFeeNote": {"zh": "取送费可能因距离而变化", "ja": "配達料は距離によって変わる場合があります"}, "totalLabel": {"zh": "合计", "ja": "合計"}, "checkoutBtn": {"zh": "去下单", "ja": "注文へ進む"}, "mobileBarUnit": {"zh": "项服务", "ja": "件のサービス"}, "orderBtn": {"zh": "下单", "ja": "注文する"}, "footerNote": {"zh": "Blue Laundry · 芽庄市 Loc Tho 坊 Ton Dan 街 37 号 · 电话 +84 33 718 2881", "ja": "Blue Laundry · ニャチャン市ロックトー区 トンダン通り37番地 · 電話 +84 33 718 2881"}, "modalTitle": {"zh": "取衣信息", "ja": "集荷情報"}, "modalSub": {"zh": "我们会联系您确认取衣时间。", "ja": "集荷時間の確認のためご連絡いたします。"}, "labelName": {"zh": "姓名", "ja": "お名前"}, "placeholderName": {"zh": "您的姓名", "ja": "お名前を入力"}, "labelContactVia": {"zh": "联系方式", "ja": "連絡方法"}, "methodPhone": {"zh": "电话", "ja": "電話"}, "placeholderContact": {"zh": "电话号码 / 联系 ID", "ja": "電話番号 / 連絡先ID"}, "placeholderContactPhone": {"zh": "电话号码", "ja": "電話番号"}, "placeholderContactWhatsapp": {"zh": "WhatsApp 号码", "ja": "WhatsApp 番号"}, "placeholderContactKakao": {"zh": "KakaoTalk ID", "ja": "KakaoTalk ID"}, "labelAddress": {"zh": "地址或酒店", "ja": "住所またはホテル"}, "placeholderAddress": {"zh": "酒店名称、房间号或详细地址", "ja": "ホテル名、部屋番号、または住所"}, "labelNote": {"zh": "备注", "ja": "メモ"}, "optionalTag": {"zh": "（选填）", "ja": "（任意）"}, "placeholderNote": {"zh": "例如：下午 2 点后取衣，有污渍需注意……", "ja": "例：14時以降に集荷、気になるシミあり など"}, "submitBtn": {"zh": "提交订单", "ja": "注文を送信"}, "submitting": {"zh": "正在发送……", "ja": "送信中..."}, "formErrorRequired": {"zh": "请填写所有必填信息。", "ja": "必須項目をすべて入力してください。"}, "formErrorNetwork": {"zh": "订单发送失败。请检查网络后重试。", "ja": "注文を送信できませんでした。接続を確認して再度お試しください。"}, "successTitle": {"zh": "订单已提交！", "ja": "ご注文を受け付けました！"}, "successSub": {"zh": "Blue Laundry 已收到您的信息，将尽快联系您确认取衣时间。", "ja": "Blue Laundry が情報を受け取りました。集荷時間の確認のため、まもなくご連絡します。"}, "successClose": {"zh": "完成", "ja": "完了"}, "sortRiengTag": {"zh": "白色衣物单独洗（+40,000 越南盾）", "ja": "白い衣類を分け洗い（+40,000ドン）"}, "sortChungTag": {"zh": "一起洗", "ja": "一緒に洗う"}, "summarySortRieng": {"zh": "，白衣单洗", "ja": "、白物分け洗い"}, "summarySortChung": {"zh": "，一起洗", "ja": "、一緒に洗う"}, "summaryDeliveryNote": {"zh": "（可能因距离而变化）", "ja": "（距離により変動あり）"}, "unitLabelKg": {"zh": "重量（公斤）", "ja": "重さ（kg）"}, "unitNoteKg": {"zh": "最少 1 公斤", "ja": "最低 1kg"}, "unitLabelQtyPrefix": {"zh": "数量（", "ja": "数量（"}, "unitNoteMinPrefix": {"zh": "最少 ", "ja": "最低 "}, "unitLabelOrders": {"zh": "次数", "ja": "回数"}, "unitNoteUnder2kg": {"zh": "每次 2 公斤以内", "ja": "1回 2kg 未満"}, "perLabel": {"zh": "每", "ja": "/ "}, "removeLabel": {"zh": "删除", "ja": "削除"}};for(var k in X){if(UI_TEXT[k])Object.assign(UI_TEXT[k],X[k]);}var S={"wash-under2": {"nameZh": "洗涤烘干（2 公斤以内）", "nameJa": "洗濯・乾燥（2kg未満）", "unitZh": "次", "unitJa": "回", "descZh": "适合少量衣物。", "descJa": "少量の衣類に最適です。"}, "wash-over2": {"nameZh": "洗涤烘干（2 公斤以上）", "nameJa": "洗濯・乾燥（2kg以上）", "unitZh": "公斤", "unitJa": "kg", "descZh": "按公斤计价，不限重量。", "descJa": "kg単位の料金、重さの上限なし。"}, "wash-bedding": {"nameZh": "被子、床单清洗", "nameJa": "布団・シーツ洗い", "unitZh": "公斤", "unitJa": "kg", "descZh": "被子、床单、枕头——单独清洗，按公斤计价。", "descJa": "布団・シーツ・枕 — 別洗い、kg単位の料金。"}, "iron": {"nameZh": "熨烫", "nameJa": "アイロンがけ", "unitZh": "件", "unitJa": "枚", "descZh": "逐件熨平衣物。", "descJa": "1枚ずつきれいにアイロンをかけます。"}, "shoes": {"nameZh": "洗鞋", "nameJa": "靴のクリーニング", "unitZh": "双", "unitJa": "足", "descZh": "清洁并去除鞋子异味。", "descJa": "靴の洗浄と消臭。"}};SERVICES.forEach(function(s){if(S[s.id])Object.assign(s,S[s.id]);});})();
+
+  function t(key){
+    return UI_TEXT[key] ? (UI_TEXT[key][currentLang] ?? UI_TEXT[key].en) : key;
+  }
+
+  function applyStaticTranslations(){
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (UI_TEXT[key]) el.innerHTML = UI_TEXT[key][currentLang] ?? UI_TEXT[key].en;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (UI_TEXT[key]) el.placeholder = UI_TEXT[key][currentLang] ?? UI_TEXT[key].en;
+    });
+  }
+
+  function setLanguage(lang){
+    currentLang = lang;
+    document.getElementById('langVi')?.classList.toggle('active', lang === 'vi');
+    document.getElementById('langEn')?.classList.toggle('active', lang === 'en');
+    document.getElementById('langKo')?.classList.toggle('active', lang === 'ko');
+    document.getElementById('langRu')?.classList.toggle('active', lang === 'ru');
+    applyStaticTranslations();
+    renderServices();
+    renderBag();
+    // cập nhật placeholder ô liên hệ theo phương thức đang chọn (nếu có)
+    if (selectedContactMethod){
+      updateContactPlaceholder(selectedContactMethod);
+    }
+  }
+
+  let bag = [];
+  let selectedContactMethod = null;
+  let openServiceId = null; // dịch vụ đang mở khung cấu hình
+
+  const fmt = n => n.toLocaleString('vi-VN') + '₫';
+
+  // ---------- render service cards ----------
+  const serviceList = document.getElementById('serviceList');
+
+  function renderServices(){
+    serviceList.innerHTML = '';
+    SERVICES.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'service-card';
+      card.id = 'card-' + s.id;
+      if (openServiceId === s.id) card.classList.add('active');
+
+      const countInBag = bag.filter(item => item.serviceId === s.id).length;
+      if (countInBag > 0 && openServiceId !== s.id) card.classList.add('done');
+
+      const sName = svcField(s, 'name');
+      const sDesc = svcField(s, 'desc');
+      const sUnit = svcField(s, 'unit');
+
+      let unitLabel, unitNote;
+      if (s.mode === 'kg'){
+        unitLabel = t('unitLabelKg');
+        unitNote = (currentLang === 'vi' ? 'tối thiểu ' : currentLang === 'ko' ? '최소 ' : currentLang === 'ru' ? 'минимум ' : currentLang === 'zh' ? '最少 ' : currentLang === 'ja' ? '最低 ' : 'minimum ') + s.minQty + ' kg';
+      } else if (s.mode === 'piece'){
+        unitLabel = t('unitLabelQtyPrefix') + sUnit + ')';
+        unitNote = t('unitNoteMinPrefix') + s.minQty + ' ' + sUnit;
+      } else {
+        unitLabel = t('unitLabelOrders');
+        unitNote = t('unitNoteUnder2kg');
+      }
+
+      const theoLabel = t('perLabel');
+      const addedNoteText = t('addedNote').replace('{n}', countInBag);
+
+      card.innerHTML = `
+        <div class="service-check"></div>
+        <div class="service-card-top" onclick="toggleService('${s.id}')">
+          <div>
+            <div class="service-name">${sName}</div>
+            <div class="service-unit">${theoLabel}${sUnit}</div>
+          </div>
+          <div class="service-price">${fmt(s.price)}</div>
+        </div>
+        <p class="service-desc" onclick="toggleService('${s.id}')">${sDesc}</p>
+        ${countInBag > 0 && openServiceId !== s.id ? `<div class="added-note" onclick="toggleService('${s.id}')">✓ ${addedNoteText}</div>` : ''}
+
+        ${openServiceId === s.id ? `
+        <div class="service-expand">
+          <div class="qty-row">
+            <span class="qty-label">${unitLabel}</span>
+            <div class="stepper">
+              <button type="button" onclick="changeQty('${s.id}', -1)">−</button>
+              <input type="number" id="qty-${s.id}" value="${s.minQty}" min="${s.minQty}" readonly>
+              <button type="button" onclick="changeQty('${s.id}', 1)">+</button>
+            </div>
+            <span class="unit-note">${unitNote}</span>
+          </div>
+
+          ${s.needsSort ? `
+          <div class="sort-row">
+            <div class="sort-label">${t('cachGiat')} <span class="req">${t('batBuocChon')}</span></div>
+            <div class="sort-options">
+              <div class="sort-option" data-sort="riêng" data-fee="40000" onclick="selectSort('${s.id}', this, event)">
+                <div class="sort-checkbox"></div>
+                <div class="sort-swatch white"></div>
+                <div>
+                  <div class="sort-option-text">${t('sortRiengName')}</div>
+                  <div class="sort-option-sub">${t('sortRiengSub')}</div>
+                </div>
+              </div>
+              <div class="sort-option" data-sort="chung" data-fee="0" onclick="selectSort('${s.id}', this, event)">
+                <div class="sort-checkbox"></div>
+                <div class="sort-swatch color"></div>
+                <div>
+                  <div class="sort-option-text">${t('sortChungName')}</div>
+                  <div class="sort-option-sub">${t('sortChungSub')}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          ` : ''}
+
+          <button class="add-btn" onclick="addToBag('${s.id}', event)">${t('addToBagBtn')}</button>
+          ${s.needsSort ? `<div class="add-btn-hint" id="addHint-${s.id}">${t('addHintText')}</div>` : ''}
+        </div>
+        ` : ''}
+      `;
+      serviceList.appendChild(card);
+    });
+  }
+  renderServices();
+
+  function toggleService(id){
+    openServiceId = (openServiceId === id) ? null : id;
+    renderServices();
+    if (openServiceId){
+      document.getElementById('card-' + id).scrollIntoView({ behavior:'smooth', block:'center' });
+    }
+  }
+
+  function changeQty(id, delta){
+    const input = document.getElementById('qty-' + id);
+    const s = SERVICES.find(x => x.id === id);
+    const minQty = s ? s.minQty : 1;
+    let val = parseInt(input.value) + delta;
+    if (val < minQty) val = minQty;
+    input.value = val;
+  }
+
+  function selectSort(id, el, evt){
+    evt.stopPropagation();
+    const card = document.getElementById('card-' + id);
+    card.querySelectorAll('.sort-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    card.dataset.sort = el.dataset.sort;
+    card.dataset.sortFee = el.dataset.fee;
+    document.getElementById('addHint-' + id).classList.remove('visible');
+  }
+
+  function addToBag(id, evt){
+    evt.stopPropagation();
+    const card = document.getElementById('card-' + id);
+    const s = SERVICES.find(x => x.id === id);
+    const sort = card.dataset.sort;
+
+    if (s.needsSort && !sort){
+      document.getElementById('addHint-' + id).classList.add('visible');
+      return;
+    }
+
+    const qty = parseInt(document.getElementById('qty-' + id).value);
+    const sortFee = s.needsSort ? (parseInt(card.dataset.sortFee) || 0) : 0;
+    const lineTotal = (s.price * qty) + sortFee;
+
+    bag.push({
+      uid: Date.now() + Math.random(),
+      serviceId: s.id,
+      qty: qty,
+      sort: s.needsSort ? sort : null,
+      sortFee: sortFee,
+      price: s.price,
+      total: lineTotal
+    });
+
+    renderBag();
+
+    // đóng khung cấu hình, cho phép mở dịch vụ khác ngay
+    openServiceId = null;
+    renderServices();
+  }
+
+  function removeFromBag(uid){
+    bag = bag.filter(item => item.uid !== uid);
+    renderBag();
+    renderServices();
+  }
+
+  function renderBag(){
+    const bagItems = document.getElementById('bagItems');
+    const bagEmpty = document.getElementById('bagEmpty');
+    const bagTotalRow = document.getElementById('bagTotalRow');
+    const bagDeliveryRow = document.getElementById('bagDeliveryRow');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const bagCount = document.getElementById('bagCount'); // có thể không tồn tại (đã bỏ topbar)
+    const mobileBar = document.getElementById('mobileBar');
+
+    const prevCount = parseInt(bagCount?.textContent) || 0;
+
+    bagItems.innerHTML = '';
+
+    if (bag.length === 0){
+      bagEmpty.style.display = 'block';
+      bagTotalRow.style.display = 'none';
+      bagDeliveryRow.style.display = 'none';
+      checkoutBtn.disabled = true;
+      mobileBar.classList.remove('visible');
+      if (bagCount) bagCount.textContent = '0';
+      return;
+    }
+
+    bagEmpty.style.display = 'none';
+    bagTotalRow.style.display = 'flex';
+    bagDeliveryRow.style.display = 'flex';
+    checkoutBtn.disabled = false;
+
+    let subtotal = 0;
+    bag.forEach(item => {
+      subtotal += item.total;
+      const s = SERVICES.find(x => x.id === item.serviceId);
+      const sName = svcField(s, 'name');
+      const sUnit = svcField(s, 'unit');
+      const div = document.createElement('div');
+      div.className = 'bag-item';
+      const sortLabel = item.sort === 'riêng' ? t('sortRiengTag') : (item.sort === 'chung' ? t('sortChungTag') : null);
+      const metaText = sortLabel ? `${item.qty} ${sUnit} · ${sortLabel}` : `${item.qty} ${sUnit}`;
+      const removeLabel = t('removeLabel');
+      div.innerHTML = `
+        <div>
+          <div class="bag-item-name">${sName}</div>
+          <div class="bag-item-meta">${metaText}</div>
+          <button class="bag-item-remove" onclick="removeFromBag(${item.uid})">${removeLabel}</button>
+        </div>
+        <div class="bag-item-price">${fmt(item.total)}</div>
+      `;
+      bagItems.appendChild(div);
+    });
+
+    const grandTotal = subtotal + DELIVERY_FEE;
+    document.getElementById('bagDeliveryFee').textContent = fmt(DELIVERY_FEE);
+    document.getElementById('bagTotal').textContent = fmt(grandTotal);
+    if (bagCount){
+      bagCount.textContent = bag.length;
+      if (bag.length > prevCount){
+        bagCount.classList.remove('pulse');
+        // re-trigger animation
+        void bagCount.offsetWidth;
+        bagCount.classList.add('pulse');
+      }
+    }
+
+    document.getElementById('mobileBarInfo').textContent = bag.length + ' ' + t('mobileBarUnit');
+    document.getElementById('mobileBarAmount').textContent = fmt(grandTotal);
+    mobileBar.classList.add('visible');
+  }
+
+  function openBagOnMobile(){
+    if (window.innerWidth <= 900){
+      document.getElementById('bagPanel').scrollIntoView({ behavior:'smooth' });
+    }
+  }
+
+  // ---------- checkout modal ----------
+  function openCheckout(){
+    if (bag.length === 0) return;
+    const summary = document.getElementById('orderSummary');
+    let html = '';
+    let subtotal = 0;
+    bag.forEach(item => {
+      subtotal += item.total;
+      const s = SERVICES.find(x => x.id === item.serviceId);
+      const sName = svcField(s, 'name');
+      const sUnit = svcField(s, 'unit');
+      const sortLabel = item.sort === 'riêng' ? t('summarySortRieng') : (item.sort === 'chung' ? t('summarySortChung') : '');
+      html += `<div class="row"><span>${sName} (${item.qty} ${sUnit}${sortLabel})</span><span>${fmt(item.total)}</span></div>`;
+    });
+    html += `<div class="row"><span>${t('deliveryFeeLabel')} <span style="opacity:0.6;">${t('summaryDeliveryNote')}</span></span><span>${fmt(DELIVERY_FEE)}</span></div>`;
+    html += `<div class="row total"><span>${t('totalLabel')}</span><span>${fmt(subtotal + DELIVERY_FEE)}</span></div>`;
+    summary.innerHTML = html;
+
+    document.getElementById('formView').style.display = 'block';
+    document.getElementById('successView').classList.remove('visible');
+    document.getElementById('modalOverlay').classList.add('visible');
+  }
+
+  function closeCheckout(){
+    document.getElementById('modalOverlay').classList.remove('visible');
+  }
+
+  function selectContactMethod(btn){
+    document.querySelectorAll('#contactMethod button').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedContactMethod = btn.dataset.method;
+    updateContactPlaceholder(selectedContactMethod);
+  }
+
+  function updateContactPlaceholder(method){
+    const contactInput = document.getElementById('custContact');
+    if (method === 'Điện thoại') contactInput.placeholder = t('placeholderContactPhone');
+    else if (method === 'WhatsApp') contactInput.placeholder = t('placeholderContactWhatsapp');
+    else contactInput.placeholder = t('placeholderContactKakao');
+  }
+
+  // ---- Thông tin Telegram Bot ----
+  const TELEGRAM_BOT_TOKEN = '8851330114:AAGduKKVn-K4pLBxLW0V_ZtzC56qVQ3OfAM';
+  const TELEGRAM_CHAT_ID = '-5478176859';
+  // URL trang xác nhận trạng thái — cập nhật sau khi tải file xac-nhan.html lên Media Library
+  const CONFIRM_PAGE_URL = 'https://giatsayblue.com/wp-content/uploads/2026/07/xac-nhan.html';
+
+  function buildTelegramMessage(name, methodLabel, contact, address, note){
+    const subtotal = bag.reduce((sum, i) => sum + i.total, 0);
+    const total = subtotal + DELIVERY_FEE;
+
+    const langTag = { vi: '', en: ' (khách dùng bản EN)', ko: ' (khách dùng bản KO)', ru: ' (khách dùng bản RU)', zh: ' (khách dùng bản TRUNG)', ja: ' (khách dùng bản NHẬT)' };
+
+    let lines = [];
+    lines.push('🧺 <b>ĐƠN ĐẶT DỊCH VỤ MỚI</b>' + (langTag[currentLang] || ''));
+    lines.push('');
+    lines.push('<b>Khách hàng:</b> ' + escapeHtml(name));
+    if (methodLabel === 'Điện thoại'){
+      const telLink = 'tel:' + normalizePhone(contact);
+      lines.push('<b>Liên hệ (Điện thoại):</b> <a href="' + telLink + '">📞 ' + escapeHtml(contact) + '</a> (bấm để gọi)');
+    } else if (methodLabel === 'WhatsApp'){
+      const waLink = 'https://wa.me/' + normalizePhone(contact).replace('+', '');
+      lines.push('<b>Liên hệ (WhatsApp):</b> <a href="' + waLink + '">💬 ' + escapeHtml(contact) + '</a> (bấm để mở WhatsApp)');
+    } else if (methodLabel === 'KakaoTalk'){
+      lines.push('<b>Liên hệ (KakaoTalk):</b> <code>' + escapeHtml(contact) + '</code> (ID — KakaoTalk không hỗ trợ mở thẳng theo ID, cần tìm tay trong app)');
+    } else {
+      lines.push('<b>Liên hệ (' + escapeHtml(methodLabel) + '):</b> ' + escapeHtml(contact));
+    }
+    lines.push('<b>Địa chỉ / khách sạn:</b> ' + escapeHtml(address));
+    if (note){
+      lines.push('<b>Ghi chú:</b> ' + escapeHtml(note));
+    }
+    lines.push('');
+    lines.push('<b>Dịch vụ:</b>');
+    bag.forEach(item => {
+      const s = SERVICES.find(x => x.id === item.serviceId);
+      const sortLabel = item.sort === 'riêng' ? ' — giặt riêng trắng (+40.000đ)' : (item.sort === 'chung' ? ' — giặt chung' : '');
+      lines.push('• ' + escapeHtml(s.name) + ' (' + item.qty + ' ' + s.unit + ')' + sortLabel + ': ' + fmt(item.total));
+    });
+    lines.push('');
+    lines.push('Phí giao nhận: ' + fmt(DELIVERY_FEE));
+    lines.push('<b>Tổng cộng: ' + fmt(total) + '</b>');
+    lines.push('');
+    lines.push('🕐 ' + new Date().toLocaleString('vi-VN'));
+    return lines.join('\n');
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;');
+  }
+
+  // Chuẩn hoá số điện thoại: giữ lại số và dấu +, bỏ khoảng trắng/gạch ngang
+  function normalizePhone(raw){
+    let cleaned = raw.replace(/[^\d+]/g, '');
+    // Nếu khách nhập số VN dạng 0xxxxxxxxx, đổi thành +84xxxxxxxxx cho chuẩn quốc tế
+    if (cleaned.startsWith('0')) cleaned = '+84' + cleaned.slice(1);
+    if (!cleaned.startsWith('+')) cleaned = '+' + cleaned;
+    return cleaned;
+  }
+
+  // Tạo link liên hệ trực tiếp theo phương thức khách chọn, dùng cho nút bấm trong Telegram
+  function buildContactUrl(method, contact){
+    if (method === 'Điện thoại'){
+      return 'tel:' + normalizePhone(contact);
+    }
+    if (method === 'WhatsApp'){
+      const phone = normalizePhone(contact).replace('+', '');
+      return 'https://wa.me/' + phone;
+    }
+    if (method === 'KakaoTalk'){
+      // KakaoTalk không hỗ trợ mở thẳng chat theo ID qua link web/app link công khai,
+      // nên dẫn tới trang tìm kiếm ID trong app KakaoTalk
+      return 'https://www.kakaocorp.com/page/service/service/KakaoTalk';
+    }
+    return null;
+  }
+
+  // Kiểm tra URL có hợp lệ để Telegram chấp nhận làm nút bấm không.
+  // Telegram CHỈ chấp nhận http/https/tg:// cho inline button URL — tel: và các giao thức khác bị từ chối
+  // và khi 1 nút lỗi, Telegram có thể bỏ qua TOÀN BỘ reply_markup một cách âm thầm.
+  function isValidTelegramButtonUrl(url){
+    if (!url) return false;
+    return /^https?:\/\/\S+$/i.test(url);
+  }
+
+  async function submitOrder(){
+    const name = document.getElementById('custName').value.trim();
+    const contact = document.getElementById('custContact').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+    const errorEl = document.getElementById('formError');
+    const submitBtn = document.querySelector('.submit-btn');
+
+    if (!name || !contact || !address || !selectedContactMethod){
+      errorEl.textContent = t('formErrorRequired');
+      errorEl.classList.add('visible');
+      return;
+    }
+    errorEl.classList.remove('visible');
+
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.textContent = t('submitting');
+    submitBtn.disabled = true;
+
+    const messageText = buildTelegramMessage(name, selectedContactMethod, contact, address, note);
+
+    // ---- Xây dựng các nút bấm gửi kèm tin nhắn Telegram ----
+    const now = new Date().toLocaleString('vi-VN');
+    const confirmUrl = `${CONFIRM_PAGE_URL}?status=confirm&customer=${encodeURIComponent(name)}&t=${encodeURIComponent(now)}`;
+    const doneUrl = `${CONFIRM_PAGE_URL}?status=done&customer=${encodeURIComponent(name)}&t=${encodeURIComponent(now)}`;
+
+    const statusRow = [
+      { text: '✅ Đã xác nhận', url: confirmUrl },
+      { text: '📦 Đã hoàn thành', url: doneUrl }
+    ];
+
+    const contactRow = [];
+    const contactUrl = buildContactUrl(selectedContactMethod, contact);
+    if (selectedContactMethod === 'WhatsApp' && isValidTelegramButtonUrl(contactUrl)){
+      contactRow.push({ text: '💬 WhatsApp', url: contactUrl });
+    } else if (selectedContactMethod === 'KakaoTalk' && isValidTelegramButtonUrl(contactUrl)){
+      contactRow.push({ text: '💬 KakaoTalk', url: contactUrl });
+    }
+    // Lưu ý: Telegram KHÔNG hỗ trợ giao thức "tel:" cho nút bấm (chỉ chấp nhận http/https/tg://),
+    // nên khi khách chọn "Điện thoại", số điện thoại chỉ hiển thị trong nội dung tin nhắn để bấm giữ/copy gọi thủ công.
+
+    // Lọc lại để chắc chắn không có URL nào lọt qua mà không hợp lệ — tránh Telegram từ chối cả reply_markup
+    const safeStatusRow = statusRow.filter(btn => isValidTelegramButtonUrl(btn.url));
+    const safeContactRow = contactRow.filter(btn => isValidTelegramButtonUrl(btn.url));
+
+    const keyboardRows = [];
+    if (safeStatusRow.length) keyboardRows.push(safeStatusRow);
+    if (safeContactRow.length) keyboardRows.push(safeContactRow);
+
+    const replyMarkup = keyboardRows.length ? { inline_keyboard: keyboardRows } : undefined;
+
+    try {
+      const requestBody = {
+        chat_id: TELEGRAM_CHAT_ID,
+        text: messageText,
+        parse_mode: 'HTML'
+      };
+      if (replyMarkup) requestBody.reply_markup = replyMarkup;
+
+      const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestBody)
+      });
+      const data = await response.json();
+
+      if (!data.ok){
+        throw new Error(data.description || 'Gửi thất bại');
+      }
+
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').classList.add('visible');
+
+    } catch (err){
+      console.error('Lỗi gửi đơn hàng tới Telegram:', err);
+      errorEl.textContent = t('formErrorNetwork');
+      errorEl.classList.add('visible');
+    } finally {
+      submitBtn.textContent = originalBtnText;
+      submitBtn.disabled = false;
+    }
+  }
+
+  function resetAll(){
+    bag = [];
+    renderBag();
+    renderServices();
+    document.getElementById('custName').value = '';
+    document.getElementById('custContact').value = '';
+    document.getElementById('custAddress').value = '';
+    document.getElementById('custNote').value = '';
+    document.querySelectorAll('#contactMethod button').forEach(b => b.classList.remove('selected'));
+    selectedContactMethod = null;
+    closeCheckout();
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') closeCheckout();
+  });
+
+  // ---- Áp dụng ngôn ngữ đã nhận từ URL (nếu khác mặc định 'vi') ----
+  if (currentLang !== 'vi'){
+    setLanguage(currentLang);
+  }
+</script>
+
+</body>
+</html>
