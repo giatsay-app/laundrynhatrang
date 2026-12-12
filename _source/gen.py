@@ -177,7 +177,7 @@ def footer(lang, page, frm):
         (WHATSAPP, f'<span class="bub wa"><img src="{asset(frm, "img/whatsapp.png")}" alt="" width="30" height="30"></span>', 'WhatsApp'),
         (KAKAO, f'<span class="bub kakao">{KAKAO_SVG}</span>', 'KakaoTalk'),
         (MESSENGER, f'<span class="bub ms"><img src="{asset(frm, "img/messenger.png")}" alt="" width="30" height="30"></span>', 'Messenger'),
-        (MAPS, f'<span class="bub maps">{icon("pin")}</span>', u['directions']),
+        (DIRECTIONS, f'<span class="bub maps">{icon("pin")}</span>', u['directions']),
     ]
     fab = ''.join(f'<li><a href="{h}"' + ('' if h.startswith('tel:') else ' target="_blank" rel="noopener"') + f'><span class="lbl">{E(l)}</span>{b}</a></li>' for h, b, l in fab_items)
     return f'''<footer class="site-footer">
@@ -286,7 +286,10 @@ def cta(lang, frm):
 
 def map_block(lang):
     u = UI[lang]
-    return f'<div class="map reveal from-right" data-src="{MAP_EMBED}&hl={lang}" data-title="{E(u["map_title"])}"><div class="map-ph"><div><div class="spinner"></div>{E(u["map_loading"])}</div></div></div>'
+    return (f'<div class="map reveal from-right" data-src="{MAP_EMBED}&hl={lang}" data-title="{E(u["map_title"])}">'
+            f'<div class="map-ph"><div><div class="spinner"></div>{E(u["map_loading"])}</div></div>'
+            f'<a class="map-go" href="{DIRECTIONS}" target="_blank" rel="noopener" aria-label="{E(MAP_CTA[lang])}">'
+            f'<span class="map-cta">{icon("pin")}{E(MAP_CTA[lang])}<span class="arr">→</span></span></a></div>')
 
 def post_cards(lang, frm, items):
     u = UI[lang]; out = ''
@@ -361,7 +364,7 @@ def build_home(lang):
    <span class="kicker" style="color:var(--coral-2);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem">{E(h['area_kicker'])}</span>
    <h2>{E(h['area_h2'])}</h2><p style="color:var(--muted)">{E(h['area_p'])}</p>
    <ul class="contact-list">
-    <li><a href="{MAPS}" target="_blank" rel="noopener"><span class="ci-ic">{icon('pin')}</span><span><b>{E(u['address_short'])}</b><span>{E(u['address'])}</span></span></a></li>
+    <li><a href="{DIRECTIONS}" target="_blank" rel="noopener"><span class="ci-ic">{icon('pin')}</span><span><b>{E(u['address_short'])}</b><span>{E(u['address'])}</span></span></a></li>
     <li><div class="ci"><span class="ci-ic">{icon('clock')}</span><span><b>{E(u['hours_label'])}</b><span>{E(u['hours'])}</span></span></div></li>
     <li><a href="tel:{PHONE}"><span class="ci-ic">{icon('phone')}</span><span><b>{E(u['phone_label'])}</b><span>{PHONE_VN if lang == 'vi' else PHONE_INTL}</span></span></a></li>
    </ul>
@@ -480,7 +483,7 @@ def build_contact(lang):
  </div>
  <div class="reveal from-right"><h2>{E(C['visit_h'])}</h2>
   <ul class="contact-list" style="margin-bottom:18px">
-   <li><a href="{MAPS}" target="_blank" rel="noopener"><span class="ci-ic">{icon('pin')}</span><span><b>{E(u['address_short'])}</b><span>{E(u['address'])}</span></span></a></li>
+   <li><a href="{DIRECTIONS}" target="_blank" rel="noopener"><span class="ci-ic">{icon('pin')}</span><span><b>{E(u['address_short'])}</b><span>{E(u['address'])}</span></span></a></li>
    <li><div class="ci"><span class="ci-ic">{icon('clock')}</span><span><b>{E(u['hours_label'])}</b><span>{E(u['hours'])}</span></span></div></li>
   </ul>
   {map_block(lang)}

@@ -18,6 +18,8 @@ MESSENGER = 'https://m.me/180589868467547'
 KAKAO = 'https://open.kakao.com/o/sBrZjlCi'
 FACEBOOK = 'https://www.facebook.com/profile.php?id=61553856000844'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=37+T%C3%B4n+%C4%90%E1%BA%A3n%2C+L%E1%BB%99c+Th%E1%BB%8D%2C+Nha+Trang'
+DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=Gi%E1%BA%B7t+S%E1%BA%A5y+Nha+Trang+-+Blue+Laundry%2C+37+T%C3%B4n+%C4%90%E1%BA%A3n%2C+L%E1%BB%99c+Th%E1%BB%8D%2C+Nha+Trang&travelmode=driving'
+MAP_CTA = {'vi': 'Bấm để chỉ đường đến tiệm', 'en': 'Tap for directions to the shop', 'ru': 'Нажмите — маршрут до прачечной', 'ko': '눌러서 매장까지 길찾기', 'zh': '点击导航到店', 'ja': 'タップしてお店までの経路を表示'}
 MAP_EMBED = 'https://www.google.com/maps?q=37+T%C3%B4n+%C4%90%E1%BA%A3n,+L%E1%BB%99c+Th%E1%BB%8D,+Nha+Trang&z=16&output=embed'
 GEO = (12.237635, 109.196353)
 APP_URL = 'https://laundrynhatrang.com/app/'

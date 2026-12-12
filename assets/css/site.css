@@ -388,3 +388,13 @@ img[src*="machine-room"]{object-position:82% 50%}
 .scrolled .topbar{height:30px}
 @media (max-width:760px){.tb-info{display:none}.tb-langs{margin:0 auto;gap:0}}
 @media (max-width:380px){.tb-langs>svg{display:none}.tb-langs a{min-width:0;padding:0 7px;font-size:.74rem}}
+
+/* map: whole map is a directions link */
+.map-go{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:18px;text-decoration:none!important;background:linear-gradient(180deg,transparent 60%,rgba(11,57,84,.18));transition:background .3s}
+.map-go:hover{background:linear-gradient(180deg,rgba(11,57,84,.05) 40%,rgba(11,57,84,.3))}
+.map-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--coral),var(--coral-2));color:#fff;font-weight:800;box-shadow:0 12px 28px rgba(232,93,42,.45);animation:mapBob 2.6s ease-in-out infinite;transition:transform .25s var(--ease)}
+.map-cta svg{width:20px;height:20px}
+.map-cta .arr{transition:transform .3s var(--ease)}
+.map-go:hover .map-cta{transform:translateY(-3px) scale(1.03)}
+.map-go:hover .map-cta .arr{transform:translateX(5px)}
+@keyframes mapBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
