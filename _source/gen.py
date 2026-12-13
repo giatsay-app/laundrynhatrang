@@ -7,7 +7,7 @@ from articles import A, DATE as ADATE, IMG as AIMG
 
 PREVIEW = '--preview' in sys.argv      # links end in index.html so the site works from any host
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preview' if PREVIEW else 'build')
-VERSION = '20261210'
+VERSION = '20261213'
 TODAY = '2026-12-10'
 ARTICLES = ['a1', 'a2', 'a3']
 E = html.escape
@@ -317,7 +317,7 @@ def build_home(lang):
    <h1 class="reveal">{h1}</h1>
    <p class="lead reveal">{E(h['lead'])}</p>
    <div class="hero-ctas reveal">
-    <a class="btn btn-primary" href="{rel(frm, path_of('book', lang))}">{icon('basket')}{E(u['book_now'])}</a>
+    <a class="btn btn-primary" href="#dat-lich">{icon('basket')}{E(u['book_now'])}</a>
     <a class="btn btn-ghost" href="tel:{PHONE}">{icon('phone')}{PHONE_VN if lang == 'vi' else PHONE_INTL}</a>
    </div>
    <ul class="chips reveal">{chips}</ul>
@@ -329,6 +329,16 @@ def build_home(lang):
   </div>
  </div>
  {wave()}
+</section>
+
+<section class="section home-book" id="dat-lich">
+ <div class="container">
+  <div class="section-head reveal"><span class="kicker">{E(HOME_BOOK[lang][0])}</span><h2>{E(HOME_BOOK[lang][1])}</h2><p>{E(HOME_BOOK[lang][2])}</p></div>
+  <div id="bl-booking" data-src="{rel(frm, 'assets/booking/form.html')}?v={VERSION}" data-lang="{lang}">
+   <div class="bl-skel"><div><div class="spinner"></div>{E(BOOK[lang]['loading'])}</div></div>
+   <p class="bl-fallback" hidden style="padding:40px 20px;text-align:center">{E(fill(BOOK[lang]['fallback'], lang, frm))}</p>
+  </div>
+ </div>
 </section>
 
 <section class="section" id="services">
@@ -391,7 +401,8 @@ def build_home(lang):
 </main>'''
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Blue Laundry', 'url': abs_url('home', lang), 'inLanguage': HTML_LANG[lang]}
     write(frm, head(lang, page, frm, h['title'], h['desc'], ld=[business_ld(lang), site_ld, faq_ld(lang, frm, FAQ[lang][:4])]) +
-          header(lang, page, frm) + body + footer(lang, page, frm) + '</body>\n</html>\n')
+          header(lang, page, frm) + body + footer(lang, page, frm) +
+          f'<script src="{asset(frm, "booking/loader.js")}" defer></script>\n' + '</body>\n</html>\n')
 
 def build_prices(lang):
     page = 'prices'; frm = path_of(page, lang); P = PRICES[lang]; u = UI[lang]

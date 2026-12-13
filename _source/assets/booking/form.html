@@ -661,6 +661,21 @@
     max-width:1100px; margin: 0 auto; padding: 0 24px 60px;
     font-size: 0.78rem; color: rgba(11,57,84,0.4); text-align:center;
   }
+  .unknown-row{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 14px;border:2px dashed #f4a261;border-radius:14px;background:#fff8ef;cursor:pointer;transition:background .25s,border-color .25s,transform .2s;user-select:none}
+  .unknown-row:hover{transform:translateY(-1px);background:#fff1df}
+  .unknown-row b{display:block;color:#0B3954;font-size:15px}
+  .unknown-row small{display:block;color:#6b7280;font-size:13px;margin-top:2px}
+  .unknown-box{width:24px;height:24px;flex:none;border-radius:7px;border:2px solid #f4a261;background:#fff;position:relative;transition:background .25s,border-color .25s}
+  .unknown-box::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+  .unknown-row.on{border-style:solid;border-color:#E85D2A;background:#ffe9dc}
+  .unknown-row.on .unknown-box{background:#E85D2A;border-color:#E85D2A}
+  .unknown-row.on .unknown-box::after{transform:rotate(45deg) scale(1)}
+  .qty-row{transition:opacity .3s,filter .3s}
+  .qty-row.qty-off{opacity:.35;filter:grayscale(1);pointer-events:none}
+  .unk-price{display:block;font-weight:700;color:#E85D2A}
+  .bag-item-price small{display:block;font-size:12px;opacity:.75}
+  .unknown-note{font-size:12.5px;color:#9a5b1d;background:#fff6ea;border-radius:10px;padding:8px 10px;margin:-4px 0 12px;animation:unkIn .35s ease both}
+  @keyframes unkIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1013,6 +1028,8 @@
 
   (function(){var X={"topbarTag": {"zh": "芽庄 Ton Dan 街 37 号 · 游客洗衣服务", "ja": "ニャチャン トンダン通り37番地 · 旅行者向けランドリー"}, "bagPillLabel": {"zh": "洗衣袋", "ja": "ランドリーバッグ"}, "eyebrow": {"zh": "在线预约服务", "ja": "オンライン予約"}, "heroTitle": {"zh": "行李更轻松，<br><em>假期更惬意。</em>", "ja": "スーツケースは軽く、<br><em>旅はもっと快適に。</em>"}, "heroSub": {"zh": "选择服务并留下酒店地址——我们上门取衣、洗净后送回给您。", "ja": "サービスを選んでホテルの住所を入力するだけ。集荷・洗濯・お届けまでおまかせください。"}, "heroStepsTitle": {"zh": "简单三步", "ja": "かんたん3ステップ"}, "heroStep1": {"zh": "选择服务和数量", "ja": "サービスと量を選ぶ"}, "heroStep2": {"zh": "加入洗衣袋", "ja": "バッグに追加"}, "heroStep3": {"zh": "留下取衣信息", "ja": "集荷情報を入力"}, "sectionLabel": {"zh": "选择服务", "ja": "サービスを選ぶ"}, "sectionHint": {"zh": "价格按 Blue Laundry 现行价目表计算。一次可预约多项服务。", "ja": "料金は Blue Laundry の最新料金表に基づきます。複数のサービスを一度に注文できます。"}, "cachGiat": {"zh": "洗涤方式", "ja": "洗い方"}, "batBuocChon": {"zh": "必选", "ja": "必須"}, "sortRiengName": {"zh": "白色衣物单独洗", "ja": "白い衣類を分けて洗う"}, "sortRiengSub": {"zh": "分开洗，不串色 · 每次 +40,000 越南盾", "ja": "色移りを防ぐ分け洗い · 1回 +40,000ドン"}, "sortChungName": {"zh": "全部一起洗", "ja": "すべて一緒に洗う"}, "sortChungSub": {"zh": "不分开 · 0 越南盾", "ja": "分けない · 0ドン"}, "addToBagBtn": {"zh": "加入洗衣袋", "ja": "バッグに追加"}, "addHintText": {"zh": "添加前请先选择洗涤方式。", "ja": "追加する前に洗い方を選んでください。"}, "addedNote": {"zh": "已加入洗衣袋 {n} 次——点击可继续添加", "ja": "バッグに{n}回追加済み — タップで追加"}, "bagTitle": {"zh": "您的洗衣袋", "ja": "あなたのランドリーバッグ"}, "bagSub": {"zh": "您已选择的服务", "ja": "選択したサービス"}, "bagEmptyText": {"zh": "洗衣袋是空的。<br>请选择一项服务开始。", "ja": "バッグは空です。<br>サービスを選んで始めましょう。"}, "deliveryFeeLabel": {"zh": "上门取送费", "ja": "集荷・配達料"}, "deliveryFeeNote": {"zh": "取送费可能因距离而变化", "ja": "配達料は距離によって変わる場合があります"}, "totalLabel": {"zh": "合计", "ja": "合計"}, "checkoutBtn": {"zh": "去下单", "ja": "注文へ進む"}, "mobileBarUnit": {"zh": "项服务", "ja": "件のサービス"}, "orderBtn": {"zh": "下单", "ja": "注文する"}, "footerNote": {"zh": "Blue Laundry · 芽庄市 Loc Tho 坊 Ton Dan 街 37 号 · 电话 +84 33 718 2881", "ja": "Blue Laundry · ニャチャン市ロックトー区 トンダン通り37番地 · 電話 +84 33 718 2881"}, "modalTitle": {"zh": "取衣信息", "ja": "集荷情報"}, "modalSub": {"zh": "我们会联系您确认取衣时间。", "ja": "集荷時間の確認のためご連絡いたします。"}, "labelName": {"zh": "姓名", "ja": "お名前"}, "placeholderName": {"zh": "您的姓名", "ja": "お名前を入力"}, "labelContactVia": {"zh": "联系方式", "ja": "連絡方法"}, "methodPhone": {"zh": "电话", "ja": "電話"}, "placeholderContact": {"zh": "电话号码 / 联系 ID", "ja": "電話番号 / 連絡先ID"}, "placeholderContactPhone": {"zh": "电话号码", "ja": "電話番号"}, "placeholderContactWhatsapp": {"zh": "WhatsApp 号码", "ja": "WhatsApp 番号"}, "placeholderContactKakao": {"zh": "KakaoTalk ID", "ja": "KakaoTalk ID"}, "labelAddress": {"zh": "地址或酒店", "ja": "住所またはホテル"}, "placeholderAddress": {"zh": "酒店名称、房间号或详细地址", "ja": "ホテル名、部屋番号、または住所"}, "labelNote": {"zh": "备注", "ja": "メモ"}, "optionalTag": {"zh": "（选填）", "ja": "（任意）"}, "placeholderNote": {"zh": "例如：下午 2 点后取衣，有污渍需注意……", "ja": "例：14時以降に集荷、気になるシミあり など"}, "submitBtn": {"zh": "提交订单", "ja": "注文を送信"}, "submitting": {"zh": "正在发送……", "ja": "送信中..."}, "formErrorRequired": {"zh": "请填写所有必填信息。", "ja": "必須項目をすべて入力してください。"}, "formErrorNetwork": {"zh": "订单发送失败。请检查网络后重试。", "ja": "注文を送信できませんでした。接続を確認して再度お試しください。"}, "successTitle": {"zh": "订单已提交！", "ja": "ご注文を受け付けました！"}, "successSub": {"zh": "Blue Laundry 已收到您的信息，将尽快联系您确认取衣时间。", "ja": "Blue Laundry が情報を受け取りました。集荷時間の確認のため、まもなくご連絡します。"}, "successClose": {"zh": "完成", "ja": "完了"}, "sortRiengTag": {"zh": "白色衣物单独洗（+40,000 越南盾）", "ja": "白い衣類を分け洗い（+40,000ドン）"}, "sortChungTag": {"zh": "一起洗", "ja": "一緒に洗う"}, "summarySortRieng": {"zh": "，白衣单洗", "ja": "、白物分け洗い"}, "summarySortChung": {"zh": "，一起洗", "ja": "、一緒に洗う"}, "summaryDeliveryNote": {"zh": "（可能因距离而变化）", "ja": "（距離により変動あり）"}, "unitLabelKg": {"zh": "重量（公斤）", "ja": "重さ（kg）"}, "unitNoteKg": {"zh": "最少 1 公斤", "ja": "最低 1kg"}, "unitLabelQtyPrefix": {"zh": "数量（", "ja": "数量（"}, "unitNoteMinPrefix": {"zh": "最少 ", "ja": "最低 "}, "unitLabelOrders": {"zh": "次数", "ja": "回数"}, "unitNoteUnder2kg": {"zh": "每次 2 公斤以内", "ja": "1回 2kg 未満"}, "perLabel": {"zh": "每", "ja": "/ "}, "removeLabel": {"zh": "删除", "ja": "削除"}};for(var k in X){if(UI_TEXT[k])Object.assign(UI_TEXT[k],X[k]);}var S={"wash-under2": {"nameZh": "洗涤烘干（2 公斤以内）", "nameJa": "洗濯・乾燥（2kg未満）", "unitZh": "次", "unitJa": "回", "descZh": "适合少量衣物。", "descJa": "少量の衣類に最適です。"}, "wash-over2": {"nameZh": "洗涤烘干（2 公斤以上）", "nameJa": "洗濯・乾燥（2kg以上）", "unitZh": "公斤", "unitJa": "kg", "descZh": "按公斤计价，不限重量。", "descJa": "kg単位の料金、重さの上限なし。"}, "wash-bedding": {"nameZh": "被子、床单清洗", "nameJa": "布団・シーツ洗い", "unitZh": "公斤", "unitJa": "kg", "descZh": "被子、床单、枕头——单独清洗，按公斤计价。", "descJa": "布団・シーツ・枕 — 別洗い、kg単位の料金。"}, "iron": {"nameZh": "熨烫", "nameJa": "アイロンがけ", "unitZh": "件", "unitJa": "枚", "descZh": "逐件熨平衣物。", "descJa": "1枚ずつきれいにアイロンをかけます。"}, "shoes": {"nameZh": "洗鞋", "nameJa": "靴のクリーニング", "unitZh": "双", "unitJa": "足", "descZh": "清洁并去除鞋子异味。", "descJa": "靴の洗浄と消臭。"}};SERVICES.forEach(function(s){if(S[s.id])Object.assign(s,S[s.id]);});})();
 
+  (function(){var U={"unknownName": {"vi": "Không biết chính xác số kg", "en": "Not sure of the weight", "ru": "Не знаю точный вес", "ko": "정확한 무게를 몰라요", "zh": "不确定重量", "ja": "正確な重さがわからない"}, "unknownSub": {"vi": "Chúng tôi cân khi nhận đồ rồi báo giá cho bạn", "en": "We weigh it at pickup and tell you the price", "ru": "Взвесим при получении и сообщим цену", "ko": "수거할 때 무게를 재고 가격을 알려 드려요", "zh": "取衣时称重并告知价格", "ja": "集荷時に計量して料金をお知らせします"}, "unknownMeta": {"vi": "Cân khi nhận đồ", "en": "Weighed at pickup", "ru": "Взвесим при получении", "ko": "수거 시 계량", "zh": "取衣时称重", "ja": "集荷時に計量"}, "unknownPrice": {"vi": "Theo cân", "en": "By weight", "ru": "По весу", "ko": "무게 기준", "zh": "按重量计", "ja": "重さで計算"}, "unknownTotalLabel": {"vi": "Tạm tính", "en": "Estimated", "ru": "Предварительно", "ko": "예상 금액", "zh": "预估", "ja": "概算"}, "unknownTotalNote": {"vi": "Phần giặt theo cân sẽ được báo giá sau khi cân.", "en": "Items priced by weight are quoted after weighing.", "ru": "Стоимость по весу сообщим после взвешивания.", "ko": "무게 기준 요금은 계량 후 안내해 드립니다.", "zh": "按重量计价的部分将在称重后报价。", "ja": "重さで決まる料金は計量後にお知らせします。"}};for(var k in U){UI_TEXT[k]=U[k];}})();
+
   function t(key){
     return UI_TEXT[key] ? (UI_TEXT[key][currentLang] ?? UI_TEXT[key].en) : key;
   }
@@ -1096,7 +1113,12 @@
 
         ${openServiceId === s.id ? `
         <div class="service-expand">
-          <div class="qty-row">
+          ${s.needsSort ? `
+          <div class="unknown-row" id="unk-${s.id}" onclick="toggleUnknown('${s.id}', event)" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="unknown-box"></span>
+            <span><b>${t('unknownName')}</b><small>${t('unknownSub')}</small></span>
+          </div>` : ''}
+          <div class="qty-row" id="qtyrow-${s.id}">
             <span class="qty-label">${unitLabel}</span>
             <div class="stepper">
               <button type="button" onclick="changeQty('${s.id}', -1)">−</button>
@@ -1157,6 +1179,18 @@
     input.value = val;
   }
 
+  function toggleUnknown(id, evt){
+    evt.stopPropagation();
+    const card = document.getElementById('card-' + id);
+    const on = card.dataset.unknown !== '1';
+    card.dataset.unknown = on ? '1' : '';
+    const row = document.getElementById('unk-' + id);
+    row.classList.toggle('on', on);
+    row.setAttribute('aria-checked', on);
+    const q = document.getElementById('qtyrow-' + id);
+    if (q) q.classList.toggle('qty-off', on);
+  }
+
   function selectSort(id, el, evt){
     evt.stopPropagation();
     const card = document.getElementById('card-' + id);
@@ -1178,9 +1212,10 @@
       return;
     }
 
-    const qty = parseInt(document.getElementById('qty-' + id).value);
+    const unknown = s.needsSort && card.dataset.unknown === '1';
+    const qty = unknown ? null : parseInt(document.getElementById('qty-' + id).value);
     const sortFee = s.needsSort ? (parseInt(card.dataset.sortFee) || 0) : 0;
-    const lineTotal = (s.price * qty) + sortFee;
+    const lineTotal = unknown ? sortFee : (s.price * qty) + sortFee;
 
     bag.push({
       uid: Date.now() + Math.random(),
@@ -1188,6 +1223,7 @@
       qty: qty,
       sort: s.needsSort ? sort : null,
       sortFee: sortFee,
+      unknown: unknown,
       price: s.price,
       total: lineTotal
     });
@@ -1242,7 +1278,8 @@
       const div = document.createElement('div');
       div.className = 'bag-item';
       const sortLabel = item.sort === 'riêng' ? t('sortRiengTag') : (item.sort === 'chung' ? t('sortChungTag') : null);
-      const metaText = sortLabel ? `${item.qty} ${sUnit} · ${sortLabel}` : `${item.qty} ${sUnit}`;
+      const qtyText = item.unknown ? t('unknownMeta') : `${item.qty} ${sUnit}`;
+      const metaText = sortLabel ? `${qtyText} · ${sortLabel}` : qtyText;
       const removeLabel = t('removeLabel');
       div.innerHTML = `
         <div>
@@ -1250,12 +1287,19 @@
           <div class="bag-item-meta">${metaText}</div>
           <button class="bag-item-remove" onclick="removeFromBag(${item.uid})">${removeLabel}</button>
         </div>
-        <div class="bag-item-price">${fmt(item.total)}</div>
+        <div class="bag-item-price">${item.unknown ? `<span class="unk-price">${t('unknownPrice')}</span>${item.sortFee ? `<small>+${fmt(item.sortFee)}</small>` : ''}` : fmt(item.total)}</div>
       `;
       bagItems.appendChild(div);
     });
 
     const grandTotal = subtotal + DELIVERY_FEE;
+    const hasUnknown = bag.some(i => i.unknown);
+    const tl = bagTotalRow.querySelector('.bag-total-label');
+    if (tl) tl.textContent = hasUnknown ? t('unknownTotalLabel') : t('totalLabel');
+    let un = document.getElementById('unknownNote');
+    if (!un){ un = document.createElement('div'); un.id = 'unknownNote'; un.className = 'unknown-note'; bagTotalRow.after(un); }
+    un.textContent = hasUnknown ? t('unknownTotalNote') : '';
+    un.style.display = hasUnknown ? 'block' : 'none';
     document.getElementById('bagDeliveryFee').textContent = fmt(DELIVERY_FEE);
     document.getElementById('bagTotal').textContent = fmt(grandTotal);
     if (bagCount){
@@ -1291,10 +1335,13 @@
       const sName = svcField(s, 'name');
       const sUnit = svcField(s, 'unit');
       const sortLabel = item.sort === 'riêng' ? t('summarySortRieng') : (item.sort === 'chung' ? t('summarySortChung') : '');
-      html += `<div class="row"><span>${sName} (${item.qty} ${sUnit}${sortLabel})</span><span>${fmt(item.total)}</span></div>`;
+      const q = item.unknown ? t('unknownMeta') : `${item.qty} ${sUnit}`;
+      html += `<div class="row"><span>${sName} (${q}${sortLabel})</span><span>${item.unknown ? t('unknownPrice') + (item.sortFee ? ' + ' + fmt(item.sortFee) : '') : fmt(item.total)}</span></div>`;
     });
     html += `<div class="row"><span>${t('deliveryFeeLabel')} <span style="opacity:0.6;">${t('summaryDeliveryNote')}</span></span><span>${fmt(DELIVERY_FEE)}</span></div>`;
-    html += `<div class="row total"><span>${t('totalLabel')}</span><span>${fmt(subtotal + DELIVERY_FEE)}</span></div>`;
+    const anyUnknown = bag.some(i => i.unknown);
+    html += `<div class="row total"><span>${anyUnknown ? t('unknownTotalLabel') : t('totalLabel')}</span><span>${fmt(subtotal + DELIVERY_FEE)}</span></div>`;
+    if (anyUnknown) html += `<div class="row" style="opacity:.75;font-size:.9em"><span>${t('unknownTotalNote')}</span></div>`;
     summary.innerHTML = html;
 
     document.getElementById('formView').style.display = 'block';
@@ -1356,11 +1403,15 @@
     bag.forEach(item => {
       const s = SERVICES.find(x => x.id === item.serviceId);
       const sortLabel = item.sort === 'riêng' ? ' — giặt riêng trắng (+40.000đ)' : (item.sort === 'chung' ? ' — giặt chung' : '');
-      lines.push('• ' + escapeHtml(s.name) + ' (' + item.qty + ' ' + s.unit + ')' + sortLabel + ': ' + fmt(item.total));
+      if (item.unknown){
+        lines.push('• ' + escapeHtml(s.name) + ' — <b>KHÁCH CHƯA BIẾT SỐ KG, cân khi nhận đồ</b>' + sortLabel + (item.sortFee ? ': ' + fmt(item.sortFee) : ''));
+      } else {
+        lines.push('• ' + escapeHtml(s.name) + ' (' + item.qty + ' ' + s.unit + ')' + sortLabel + ': ' + fmt(item.total));
+      }
     });
     lines.push('');
     lines.push('Phí giao nhận: ' + fmt(DELIVERY_FEE));
-    lines.push('<b>Tổng cộng: ' + fmt(total) + '</b>');
+    lines.push(bag.some(i => i.unknown) ? '<b>Tạm tính (chưa gồm phần cân sau): ' + fmt(total) + '</b>' : '<b>Tổng cộng: ' + fmt(total) + '</b>');
     lines.push('');
     lines.push('🕐 ' + new Date().toLocaleString('vi-VN'));
     return lines.join('\n');

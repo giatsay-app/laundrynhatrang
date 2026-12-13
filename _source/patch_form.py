@@ -110,5 +110,97 @@ must("  function t(key){", "  (function(){var X=" + json.dumps({k: {'zh': v[0], 
 must("unitNoteMinPrefix: { vi: 'tối thiểu 1 ', en: 'minimum 1 ', ko: '최소 1', ru: 'минимум 1 ' },", "unitNoteMinPrefix: { vi: 'tối thiểu ', en: 'minimum ', ko: '최소 ', ru: 'минимум ' },")
 # fonts: the site already loads Inter; drop the extra Google Fonts import (Fraunces) for speed
 h = re.sub(r"@import url\('https://fonts\.googleapis\.com[^']*'\);", "", h)
+
+# ---------- "Không biết chính xác số kg" (added 13/12/2026) ----------
+UNKNOWN = {
+ 'unknownName': {'vi': 'Không biết chính xác số kg', 'en': 'Not sure of the weight', 'ru': 'Не знаю точный вес', 'ko': '정확한 무게를 몰라요', 'zh': '不确定重量', 'ja': '正確な重さがわからない'},
+ 'unknownSub': {'vi': 'Chúng tôi cân khi nhận đồ rồi báo giá cho bạn', 'en': 'We weigh it at pickup and tell you the price', 'ru': 'Взвесим при получении и сообщим цену', 'ko': '수거할 때 무게를 재고 가격을 알려 드려요', 'zh': '取衣时称重并告知价格', 'ja': '集荷時に計量して料金をお知らせします'},
+ 'unknownMeta': {'vi': 'Cân khi nhận đồ', 'en': 'Weighed at pickup', 'ru': 'Взвесим при получении', 'ko': '수거 시 계량', 'zh': '取衣时称重', 'ja': '集荷時に計量'},
+ 'unknownPrice': {'vi': 'Theo cân', 'en': 'By weight', 'ru': 'По весу', 'ko': '무게 기준', 'zh': '按重量计', 'ja': '重さで計算'},
+ 'unknownTotalLabel': {'vi': 'Tạm tính', 'en': 'Estimated', 'ru': 'Предварительно', 'ko': '예상 금액', 'zh': '预估', 'ja': '概算'},
+ 'unknownTotalNote': {'vi': 'Phần giặt theo cân sẽ được báo giá sau khi cân.', 'en': 'Items priced by weight are quoted after weighing.', 'ru': 'Стоимость по весу сообщим после взвешивания.', 'ko': '무게 기준 요금은 계량 후 안내해 드립니다.', 'zh': '按重量计价的部分将在称重后报价。', 'ja': '重さで決まる料金は計量後にお知らせします。'},
+}
+must("  function t(key){", "  (function(){var U=" + json.dumps(UNKNOWN, ensure_ascii=False) + ";for(var k in U){UI_TEXT[k]=U[k];}})();\n\n  function t(key){", 1)
+# toggle inside the 3 wash cards (needsSort) — above the quantity row
+must("""          <div class="qty-row">""", """          ${s.needsSort ? `
+          <div class="unknown-row" id="unk-${s.id}" onclick="toggleUnknown('${s.id}', event)" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="unknown-box"></span>
+            <span><b>${t('unknownName')}</b><small>${t('unknownSub')}</small></span>
+          </div>` : ''}
+          <div class="qty-row" id="qtyrow-${s.id}">""")
+must("  function selectSort(id, el, evt){", """  function toggleUnknown(id, evt){
+    evt.stopPropagation();
+    const card = document.getElementById('card-' + id);
+    const on = card.dataset.unknown !== '1';
+    card.dataset.unknown = on ? '1' : '';
+    const row = document.getElementById('unk-' + id);
+    row.classList.toggle('on', on);
+    row.setAttribute('aria-checked', on);
+    const q = document.getElementById('qtyrow-' + id);
+    if (q) q.classList.toggle('qty-off', on);
+  }
+
+  function selectSort(id, el, evt){""")
+must("""    const qty = parseInt(document.getElementById('qty-' + id).value);
+    const sortFee = s.needsSort ? (parseInt(card.dataset.sortFee) || 0) : 0;
+    const lineTotal = (s.price * qty) + sortFee;""", """    const unknown = s.needsSort && card.dataset.unknown === '1';
+    const qty = unknown ? null : parseInt(document.getElementById('qty-' + id).value);
+    const sortFee = s.needsSort ? (parseInt(card.dataset.sortFee) || 0) : 0;
+    const lineTotal = unknown ? sortFee : (s.price * qty) + sortFee;""")
+must("""      sortFee: sortFee,
+      price: s.price,""", """      sortFee: sortFee,
+      unknown: unknown,
+      price: s.price,""")
+# bag rendering
+must("""      const metaText = sortLabel ? `${item.qty} ${sUnit} · ${sortLabel}` : `${item.qty} ${sUnit}`;""",
+     """      const qtyText = item.unknown ? t('unknownMeta') : `${item.qty} ${sUnit}`;
+      const metaText = sortLabel ? `${qtyText} · ${sortLabel}` : qtyText;""")
+must("""        <div class="bag-item-price">${fmt(item.total)}</div>""",
+     """        <div class="bag-item-price">${item.unknown ? `<span class="unk-price">${t('unknownPrice')}</span>${item.sortFee ? `<small>+${fmt(item.sortFee)}</small>` : ''}` : fmt(item.total)}</div>""")
+must("""    const grandTotal = subtotal + DELIVERY_FEE;
+    document.getElementById('bagDeliveryFee').textContent = fmt(DELIVERY_FEE);""",
+     """    const grandTotal = subtotal + DELIVERY_FEE;
+    const hasUnknown = bag.some(i => i.unknown);
+    const tl = bagTotalRow.querySelector('.bag-total-label');
+    if (tl) tl.textContent = hasUnknown ? t('unknownTotalLabel') : t('totalLabel');
+    let un = document.getElementById('unknownNote');
+    if (!un){ un = document.createElement('div'); un.id = 'unknownNote'; un.className = 'unknown-note'; bagTotalRow.after(un); }
+    un.textContent = hasUnknown ? t('unknownTotalNote') : '';
+    un.style.display = hasUnknown ? 'block' : 'none';
+    document.getElementById('bagDeliveryFee').textContent = fmt(DELIVERY_FEE);""")
+must("""      html += `<div class="row"><span>${sName} (${item.qty} ${sUnit}${sortLabel})</span><span>${fmt(item.total)}</span></div>`;""",
+     """      const q = item.unknown ? t('unknownMeta') : `${item.qty} ${sUnit}`;
+      html += `<div class="row"><span>${sName} (${q}${sortLabel})</span><span>${item.unknown ? t('unknownPrice') + (item.sortFee ? ' + ' + fmt(item.sortFee) : '') : fmt(item.total)}</span></div>`;""")
+must("""    html += `<div class="row total"><span>${t('totalLabel')}</span><span>${fmt(subtotal + DELIVERY_FEE)}</span></div>`;""",
+     """    const anyUnknown = bag.some(i => i.unknown);
+    html += `<div class="row total"><span>${anyUnknown ? t('unknownTotalLabel') : t('totalLabel')}</span><span>${fmt(subtotal + DELIVERY_FEE)}</span></div>`;
+    if (anyUnknown) html += `<div class="row" style="opacity:.75;font-size:.9em"><span>${t('unknownTotalNote')}</span></div>`;""")
+# Telegram message
+must("""      lines.push('• ' + escapeHtml(s.name) + ' (' + item.qty + ' ' + s.unit + ')' + sortLabel + ': ' + fmt(item.total));""",
+     """      if (item.unknown){
+        lines.push('• ' + escapeHtml(s.name) + ' — <b>KHÁCH CHƯA BIẾT SỐ KG, cân khi nhận đồ</b>' + sortLabel + (item.sortFee ? ': ' + fmt(item.sortFee) : ''));
+      } else {
+        lines.push('• ' + escapeHtml(s.name) + ' (' + item.qty + ' ' + s.unit + ')' + sortLabel + ': ' + fmt(item.total));
+      }""")
+must("""    lines.push('<b>Tổng cộng: ' + fmt(total) + '</b>');""",
+     """    lines.push(bag.some(i => i.unknown) ? '<b>Tạm tính (chưa gồm phần cân sau): ' + fmt(total) + '</b>' : '<b>Tổng cộng: ' + fmt(total) + '</b>');""")
+# styles (with animation)
+must("</style>", """  .unknown-row{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 14px;border:2px dashed #f4a261;border-radius:14px;background:#fff8ef;cursor:pointer;transition:background .25s,border-color .25s,transform .2s;user-select:none}
+  .unknown-row:hover{transform:translateY(-1px);background:#fff1df}
+  .unknown-row b{display:block;color:#0B3954;font-size:15px}
+  .unknown-row small{display:block;color:#6b7280;font-size:13px;margin-top:2px}
+  .unknown-box{width:24px;height:24px;flex:none;border-radius:7px;border:2px solid #f4a261;background:#fff;position:relative;transition:background .25s,border-color .25s}
+  .unknown-box::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+  .unknown-row.on{border-style:solid;border-color:#E85D2A;background:#ffe9dc}
+  .unknown-row.on .unknown-box{background:#E85D2A;border-color:#E85D2A}
+  .unknown-row.on .unknown-box::after{transform:rotate(45deg) scale(1)}
+  .qty-row{transition:opacity .3s,filter .3s}
+  .qty-row.qty-off{opacity:.35;filter:grayscale(1);pointer-events:none}
+  .unk-price{display:block;font-weight:700;color:#E85D2A}
+  .bag-item-price small{display:block;font-size:12px;opacity:.75}
+  .unknown-note{font-size:12.5px;color:#9a5b1d;background:#fff6ea;border-radius:10px;padding:8px 10px;margin:-4px 0 12px;animation:unkIn .35s ease both}
+  @keyframes unkIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+</style>""")
+
 open(dst, 'w', encoding='utf-8').write(h)
 print('ok', len(h))

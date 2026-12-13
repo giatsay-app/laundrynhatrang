@@ -640,3 +640,13 @@ for _l in HOME:
     HOME[_l]['area_p'] += {'vi': ' Chúng tôi cũng giao nhận tại các khu resort quanh Nha Trang.', 'en': ' We also serve resorts around Nha Trang.',
                            'ru': ' Также работаем с курортными отелями вокруг Нячанга.', 'ko': ' 나트랑 주변 리조트도 수거·배달합니다.',
                            'zh': '我们也为芽庄周边度假村提供取送服务。', 'ja': 'ニャチャン周辺のリゾートにも集荷・お届けします。'}[_l]
+
+# homepage booking section (added 13/12/2026)
+HOME_BOOK = {
+ 'vi': ('Đặt lịch', 'Đặt dịch vụ ngay tại đây', 'Chọn dịch vụ, để lại tên khách sạn, chúng tôi đến tận nơi lấy đồ. Không biết đồ nặng bao nhiêu? Cứ chọn “Không biết chính xác số kg”, chúng tôi cân giúp bạn.'),
+ 'en': ('Book', 'Book your laundry right here', 'Pick a service and leave your hotel name, we come to collect. Not sure how heavy your laundry is? Choose “Not sure of the weight” and we will weigh it for you.'),
+ 'ru': ('Заказ', 'Закажите стирку прямо здесь', 'Выберите услугу и укажите отель — мы приедем за вещами. Не знаете вес? Выберите «Не знаю точный вес», мы взвесим сами.'),
+ 'ko': ('예약', '여기에서 바로 예약하세요', '서비스를 고르고 호텔 이름을 남기면 수거하러 갑니다. 무게를 모르시나요? "정확한 무게를 몰라요"를 선택하시면 저희가 재 드려요.'),
+ 'zh': ('预约', '在这里直接预约', '选择服务并留下酒店名称，我们上门取衣。不知道衣服多重？选择“不确定重量”，我们帮您称。'),
+ 'ja': ('予約', 'ここから今すぐ予約', 'サービスを選んでホテル名を入力するだけで集荷に伺います。重さがわからなくても大丈夫。「正確な重さがわからない」を選べば、こちらで計量します。'),
+}
