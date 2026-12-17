@@ -202,5 +202,11 @@ must("</style>", """  .unknown-row{display:flex;align-items:center;gap:12px;padd
   @keyframes unkIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 </style>""")
 
+# Google Analytics events (17/12/2026)
+must("      document.getElementById('successView').classList.add('visible');",
+     "      document.getElementById('successView').classList.add('visible');\n      try { if (window.gtag) gtag('event', 'generate_lead', { currency: 'VND', value: bag.reduce((a, i) => a + i.total, 0) + DELIVERY_FEE, lang: currentLang }); } catch (e) {}")
+must("    document.getElementById('modalOverlay').classList.add('visible');",
+     "    document.getElementById('modalOverlay').classList.add('visible');\n    try { if (window.gtag) gtag('event', 'begin_checkout', { items_count: bag.length, lang: currentLang }); } catch (e) {}")
+
 open(dst, 'w', encoding='utf-8').write(h)
 print('ok', len(h))

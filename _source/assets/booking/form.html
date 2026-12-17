@@ -1347,6 +1347,7 @@
     document.getElementById('formView').style.display = 'block';
     document.getElementById('successView').classList.remove('visible');
     document.getElementById('modalOverlay').classList.add('visible');
+    try { if (window.gtag) gtag('event', 'begin_checkout', { items_count: bag.length, lang: currentLang }); } catch (e) {}
   }
 
   function closeCheckout(){
@@ -1530,6 +1531,7 @@
 
       document.getElementById('formView').style.display = 'none';
       document.getElementById('successView').classList.add('visible');
+      try { if (window.gtag) gtag('event', 'generate_lead', { currency: 'VND', value: bag.reduce((a, i) => a + i.total, 0) + DELIVERY_FEE, lang: currentLang }); } catch (e) {}
 
     } catch (err){
       console.error('Lỗi gửi đơn hàng tới Telegram:', err);

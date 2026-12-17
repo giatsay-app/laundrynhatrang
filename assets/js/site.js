@@ -111,5 +111,18 @@
       }
     }
   }
+  // Google Analytics: count calls, chats and directions taps
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.gtag) return;
+    var h = a.getAttribute('href') || '', ev = null, ch = null;
+    if (h.indexOf('tel:') === 0) { ev = 'click_call'; ch = 'phone'; }
+    else if (h.indexOf('zalo.me') >= 0) { ev = 'click_chat'; ch = 'zalo'; }
+    else if (h.indexOf('wa.me') >= 0) { ev = 'click_chat'; ch = 'whatsapp'; }
+    else if (h.indexOf('m.me') >= 0) { ev = 'click_chat'; ch = 'messenger'; }
+    else if (h.indexOf('kakao') >= 0) { ev = 'click_chat'; ch = 'kakaotalk'; }
+    else if (h.indexOf('google.com/maps') >= 0) { ev = 'click_directions'; ch = 'google_maps'; }
+    if (ev) { try { gtag('event', ev, { channel: ch, lang: root.lang.slice(0, 2) }); } catch (x) {} }
+  }, true);
   var yr = d.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();

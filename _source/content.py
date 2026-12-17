@@ -567,7 +567,7 @@ POLICY = {
                                     'Nếu không chọn “Giặt riêng quần áo trắng”, tiệm không chịu trách nhiệm khi đồ trắng bị lem màu.']),
              ('Bảo mật thông tin', ['Khi đặt dịch vụ, bạn cung cấp họ tên, cách liên hệ, địa chỉ hoặc khách sạn và ghi chú. Thông tin này chỉ dùng để liên hệ, lấy và trả đồ cho bạn.',
                                     'Thông tin đơn hàng được gửi tới nhân viên Blue Laundry qua ứng dụng nhắn tin nội bộ. Chúng tôi không bán hay chia sẻ thông tin của bạn cho bên thứ ba vì mục đích quảng cáo.',
-                                    'Website có thể dùng dịch vụ của bên thứ ba như Google Maps và Google Fonts để hiển thị bản đồ và phông chữ.',
+                                    'Website có thể dùng dịch vụ của bên thứ ba như Google Maps, Google Fonts để hiển thị bản đồ, phông chữ, và Google Analytics để thống kê lượt truy cập (không thu thập tên hay số điện thoại).',
                                     'Bạn có thể yêu cầu xoá thông tin của mình bất cứ lúc nào bằng cách liên hệ hotline hoặc email bên dưới.'])]),
  'en': dict(title='Service Terms & Privacy – Blue Laundry', desc='Laundry service terms and customer privacy policy of Blue Laundry Nha Trang.', h1='Service terms & privacy',
    sections=[('Laundry service', ['Prices follow the list published on this website at the time of booking.',
@@ -577,7 +577,7 @@ POLICY = {
                                   'If “Wash whites separately” is not selected, we cannot be responsible for colour bleeding on white items.']),
              ('Privacy', ['When you book, you give us your name, contact details, address or hotel and notes. We use them only to contact you and to collect and return your laundry.',
                           'Order details are sent to Blue Laundry staff through an internal messaging app. We do not sell or share your information with third parties for advertising.',
-                          'This website may use third-party services such as Google Maps and Google Fonts to show the map and fonts.',
+                          'This website may use third-party services such as Google Maps and Google Fonts to show the map and fonts, and Google Analytics to count visits (it does not collect your name or phone number).',
                           'You can ask us to delete your information at any time by contacting us by phone or email below.'])]),
  'ru': dict(title='Условия обслуживания и конфиденциальность – Blue Laundry', desc='Условия услуг прачечной и политика конфиденциальности Blue Laundry, Нячанг.', h1='Условия и конфиденциальность',
    sections=[('Услуги прачечной', ['Цены действуют по прайс-листу на сайте на момент заказа.',
@@ -587,7 +587,7 @@ POLICY = {
                                    'Если не выбрана «Отдельная стирка белого», мы не отвечаем за окрашивание белых вещей.']),
              ('Конфиденциальность', ['При заказе вы указываете имя, контакт, адрес или отель и примечание. Эти данные используются только для связи с вами, забора и возврата вещей.',
                                      'Данные заказа передаются сотрудникам Blue Laundry через внутренний мессенджер. Мы не продаём и не передаём ваши данные третьим лицам для рекламы.',
-                                     'Сайт может использовать сторонние сервисы (Google Maps, Google Fonts) для карты и шрифтов.',
+                                     'Сайт может использовать сторонние сервисы (Google Maps, Google Fonts) для карты и шрифтов, а также Google Analytics для подсчёта посещений (имя и телефон не собираются).',
                                      'Вы можете попросить удалить ваши данные в любое время по телефону или email ниже.'])]),
  'ko': dict(title='서비스 이용 약관 및 개인정보 – Blue Laundry', desc='Blue Laundry 나트랑의 세탁 서비스 약관 및 개인정보 처리방침.', h1='이용 약관 및 개인정보',
    sections=[('세탁 서비스', ['요금은 예약 시점에 웹사이트에 게시된 요금표를 따릅니다.',
@@ -597,7 +597,7 @@ POLICY = {
                               '"흰옷 분리 세탁"을 선택하지 않은 경우 흰옷 이염에 대해 책임지지 않습니다.']),
              ('개인정보', ['예약 시 이름, 연락처, 주소 또는 호텔, 메모를 입력합니다. 이 정보는 연락과 수거·반납에만 사용됩니다.',
                           '주문 정보는 내부 메신저를 통해 Blue Laundry 직원에게 전달됩니다. 광고 목적으로 제3자에게 판매하거나 공유하지 않습니다.',
-                          '웹사이트는 지도와 글꼴 표시를 위해 Google Maps, Google Fonts 등 외부 서비스를 사용할 수 있습니다.',
+                          '웹사이트는 지도와 글꼴 표시를 위해 Google Maps, Google Fonts 등 외부 서비스와, 방문 통계를 위한 Google Analytics(이름·전화번호는 수집하지 않음)를 사용할 수 있습니다.',
                           '아래 전화 또는 이메일로 언제든지 정보 삭제를 요청할 수 있습니다.'])]),
  'zh': dict(title='服务条款与隐私政策 – Blue Laundry', desc='Blue Laundry 芽庄洗衣服务条款及客户隐私政策。', h1='服务条款与隐私政策',
    sections=[('洗衣服务', ['价格以预约时本网站公布的价目表为准。',
@@ -607,7 +607,7 @@ POLICY = {
                           '如未选择“白色衣物单独洗”，白色衣物串色本店不承担责任。']),
              ('隐私', ['预约时您会提供姓名、联系方式、地址或酒店及备注，这些信息仅用于联系您以及取送衣物。',
                       '订单信息通过内部通讯软件发送给 Blue Laundry 员工。我们不会出于广告目的出售或向第三方分享您的信息。',
-                      '本网站可能使用 Google Maps、Google Fonts 等第三方服务显示地图和字体。',
+                      '本网站可能使用 Google Maps、Google Fonts 等第三方服务显示地图和字体，并使用 Google Analytics 统计访问量（不收集姓名或电话）。',
                       '您可随时通过下方电话或邮箱要求删除您的信息。'])]),
  'ja': dict(title='ご利用規約・プライバシー – Blue Laundry', desc='Blue Laundry ニャチャンのランドリーサービス利用規約とプライバシーポリシー。', h1='ご利用規約・プライバシー',
    sections=[('ランドリーサービス', ['料金はご予約時にこのサイトに掲載されている料金表に基づきます。',
@@ -617,7 +617,7 @@ POLICY = {
                                   '「白い衣類の分け洗い」を選択されない場合、色移りについては責任を負いかねます。']),
              ('プライバシー', ['ご予約時にお名前、連絡先、住所またはホテル、メモをご入力いただきます。これらはご連絡と集荷・返却のためだけに使用します。',
                             'ご注文情報は社内メッセージアプリで Blue Laundry のスタッフに送信されます。広告目的で第三者に販売・共有することはありません。',
-                            '地図やフォントの表示のため、Google Maps、Google Fonts などの外部サービスを利用する場合があります。',
+                            '地図やフォントの表示のため、Google Maps、Google Fonts などの外部サービス、およびアクセス解析のための Google Analytics（お名前や電話番号は収集しません）を利用する場合があります。',
                             '下記のお電話またはメールで、いつでも情報の削除をご依頼いただけます。'])]),
 }
 
@@ -650,3 +650,5 @@ HOME_BOOK = {
  'zh': ('预约', '在这里直接预约', '选择服务并留下酒店名称，我们上门取衣。不知道衣服多重？选择“不确定重量”，我们帮您称。'),
  'ja': ('予約', 'ここから今すぐ予約', 'サービスを選んでホテル名を入力するだけで集荷に伺います。重さがわからなくても大丈夫。「正確な重さがわからない」を選べば、こちらで計量します。'),
 }
+
+GA_ID = 'G-28J5Z1ZM43'  # Google Analytics (analytics.google.com, account phuthinh53@gmail.com)

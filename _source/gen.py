@@ -7,7 +7,7 @@ from articles import A, DATE as ADATE, IMG as AIMG
 
 PREVIEW = '--preview' in sys.argv      # links end in index.html so the site works from any host
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preview' if PREVIEW else 'build')
-VERSION = '20261213'
+VERSION = '20261217'
 TODAY = '2026-12-10'
 ARTICLES = ['a1', 'a2', 'a3']
 E = html.escape
@@ -128,6 +128,8 @@ def head(lang, page, frm, title, desc, img='og-image.jpg', ld=None, ogtype='webs
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="{asset(frm, 'css/site.css')}">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 {lds}</head>
 '''
 
